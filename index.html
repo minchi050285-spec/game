@@ -11,7 +11,7 @@
       --glass-bg: rgba(20, 17, 23, 0.74);
       --glass-border: rgba(255, 255, 255, 0.16);
       --text-main: #fbf8fc;
-      --text-muted: rgba(251, 248, 252, 0.7);
+      --text-muted: rgba(251, 248, 252, 0.72);
       --accent: #e56b96;
     }
     html, body {
@@ -19,7 +19,7 @@
       height: 100%;
       overflow: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #cbbba6;
+      background: #d6c8b6;
       color: var(--text-main);
     }
     #canvas-wrap {
@@ -28,7 +28,6 @@
       touch-action: none;
     }
 
-    /* Top bar */
     .topbar {
       position: fixed;
       top: 10px;
@@ -59,7 +58,7 @@
     }
     .icon-btn {
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease;
     }
     .icon-btn:active { transform: scale(0.95); }
     .accent-pill {
@@ -68,7 +67,6 @@
       color: #fff;
     }
 
-    /* Bottom control dock */
     .dock {
       position: fixed;
       bottom: 10px;
@@ -146,7 +144,6 @@
     .chip:active { transform: scale(0.95); }
     .grow { flex: 1; text-align: center; min-width: 70px; }
 
-    /* Silk color swatches */
     .swatch-row {
       display: flex;
       align-items: center;
@@ -178,7 +175,6 @@
       box-shadow: 0 0 0 2.5px #e56b96;
     }
 
-    /* Angle indicator */
     .angle-tag {
       font-variant-numeric: tabular-nums;
       font-size: 11px;
@@ -188,7 +184,6 @@
       border-radius: 999px;
     }
 
-    /* Loading overlay */
     .overlay {
       position: fixed;
       inset: 0;
@@ -262,7 +257,7 @@
 
   <div id="loading" class="overlay">
     <div class="spinner"></div>
-    <div id="loading-text" class="loading-text">Đang tải nhân vật 3D Thiếu Nữ Áo Dài...</div>
+    <div id="loading-text" class="loading-text">Đang tải khối 3D Thiếu Nữ Áo Dài...</div>
   </div>
 
   <input id="file-input" type="file" accept=".glb,.gltf" hidden />
@@ -278,8 +273,8 @@
   <div id="dock" class="dock">
     <div class="dock-header">
       <div style="min-width:0;">
-        <div id="model-title" class="title-main">Thiếu Nữ Việt Nam · Áo Dài Hoa Sen</div>
-        <div class="title-sub">Vuốt xoay 360° · Chụm phóng to</div>
+        <div id="model-title" class="title-main">Thiếu Nữ Việt Nam · Khối 3D Liên Tục</div>
+        <div class="title-sub">Vuốt xoay 360° mượt · Nghiêng trên/dưới · Chụm phóng to</div>
       </div>
       <div style="display:flex; gap:6px; align-items:center;">
         <span id="angle-tag" class="angle-tag">0°</span>
@@ -288,7 +283,6 @@
     </div>
 
     <div class="dock-body">
-      <!-- Silk Ao Dai real-time tint -->
       <div class="swatch-row" id="swatch-row">
         <span class="swatch-label">Màu Áo Dài:</span>
         <div class="swatches">
@@ -300,14 +294,12 @@
         </div>
       </div>
 
-      <!-- Camera presets -->
       <div class="row">
         <button class="chip grow active" data-cam="full">Toàn thân</button>
         <button class="chip grow" data-cam="portrait">Nửa người</button>
         <button class="chip grow" data-cam="face">Cận mặt</button>
       </div>
 
-      <!-- Studio Lighting presets -->
       <div class="row-scroll" id="light-row">
         <button class="chip active" data-light="studio">☀️ Studio Sáng</button>
         <button class="chip" data-light="sunset">🌅 Hoàng Hôn</button>
@@ -315,7 +307,6 @@
         <button class="chip" data-light="rose">🌸 Hồng Phấn</button>
       </div>
 
-      <!-- Motion controls -->
       <div class="row">
         <button id="btn-rotate" class="chip grow active">🔄 Tự xoay: BẬT</button>
         <button id="btn-motion" class="chip grow active">🍃 Gió & Thở: BẬT</button>
@@ -339,12 +330,12 @@
         fog: '#e4d8c9',
         pedestalColor: '#f8f5f0',
         pedestalEdge: '#e3dcd2',
-        ambientMul: [1.10, 1.09, 1.08],
+        ambientMul: [1.08, 1.07, 1.06],
         keyColor: [1.0, 0.98, 0.95],
-        keyStrength: 0.16,
+        keyStrength: 0.14,
         rimColor: [1.0, 0.99, 0.97],
-        rimStrength: 0.24,
-        exposure: 1.10,
+        rimStrength: 0.22,
+        exposure: 1.08,
         petalColor: '#fff5f8',
         petalOpacity: 0.35
       },
@@ -354,12 +345,12 @@
         fog: '#3d2430',
         pedestalColor: '#432d37',
         pedestalEdge: '#6b4754',
-        ambientMul: [1.04, 0.92, 0.88],
+        ambientMul: [1.02, 0.90, 0.86],
         keyColor: [1.0, 0.78, 0.54],
         keyStrength: 0.36,
         rimColor: [1.0, 0.65, 0.75],
         rimStrength: 0.58,
-        exposure: 1.12,
+        exposure: 1.10,
         petalColor: '#ffd4a3',
         petalOpacity: 0.65
       },
@@ -369,12 +360,12 @@
         fog: '#17151f',
         pedestalColor: '#25222c',
         pedestalEdge: '#3e384b',
-        ambientMul: [1.00, 1.00, 1.05],
+        ambientMul: [0.98, 0.98, 1.04],
         keyColor: [1.0, 0.97, 0.92],
         keyStrength: 0.28,
         rimColor: [1.0, 0.88, 0.95],
         rimStrength: 0.65,
-        exposure: 1.14,
+        exposure: 1.12,
         petalColor: '#ffe0ee',
         petalOpacity: 0.45
       },
@@ -384,45 +375,41 @@
         fog: '#f5e0ea',
         pedestalColor: '#fdf6f9',
         pedestalEdge: '#ebd4df',
-        ambientMul: [1.10, 1.06, 1.08],
+        ambientMul: [1.08, 1.04, 1.07],
         keyColor: [1.0, 0.96, 0.98],
-        keyStrength: 0.18,
+        keyStrength: 0.16,
         rimColor: [1.0, 0.86, 0.93],
-        rimStrength: 0.36,
-        exposure: 1.10,
+        rimStrength: 0.34,
+        exposure: 1.08,
         petalColor: '#ffb7d0',
         petalOpacity: 0.78
       }
     };
 
-    // Scene, Camera, Renderer
     const wrap = document.getElementById('canvas-wrap');
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.05, 60);
-    camera.position.set(0, 0.86, 3.65);
-
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.02;
+    renderer.toneMappingExposure = 1.08;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     wrap.appendChild(renderer.domElement);
 
-    // PBR Studio IBL (for pedestal + any custom GLB loaded)
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environmentIntensity = 0.85;
 
-    // Smooth gradient studio backdrop dome
+    // Gradient studio backdrop dome
     const bgUniforms = {
       uTop: { value: new THREE.Color(LIGHTING.studio.bgTop) },
       uBottom: { value: new THREE.Color(LIGHTING.studio.bgBottom) }
     };
-    const bgDome = new THREE.Mesh(
+    scene.add(new THREE.Mesh(
       new THREE.SphereGeometry(28, 32, 24),
       new THREE.ShaderMaterial({
         side: THREE.BackSide,
@@ -441,54 +428,57 @@
           varying vec3 vPos;
           void main() {
             float h = clamp(normalize(vPos).y * 0.8 + 0.42, 0.0, 1.0);
-            vec3 col = mix(uBottom, uTop, smoothstep(0.0, 1.0, h));
-            gl_FragColor = vec4(col, 1.0);
+            gl_FragColor = vec4(mix(uBottom, uTop, smoothstep(0.0, 1.0, h)), 1.0);
           }
         `
       })
-    );
-    scene.add(bgDome);
+    ));
 
-    // OrbitControls (full 360 horizontal + gentle vertical tilt)
+    // Full free 3D OrbitControls (smooth 360 horizontal + vertical tilt!)
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.dampingFactor = 0.065;
-    controls.minDistance = 0.85;
-    controls.maxDistance = 5.5;
-    controls.minPolarAngle = 1.18;
-    controls.maxPolarAngle = 1.62;
+    controls.dampingFactor = 0.06;
+    controls.minDistance = 0.65;
+    controls.maxDistance = 5.6;
+    controls.minPolarAngle = 0.45;
+    controls.maxPolarAngle = 1.68;
     controls.enablePan = false;
-    controls.target.set(0, 0.72, 0);
     controls.autoRotate = true;
-    controls.autoRotateSpeed = 1.15;
+    controls.autoRotateSpeed = 1.4;
 
-    // Studio 3-point lights (for pedestal & custom GLB)
-    const hemiLight = new THREE.HemisphereLight('#fffaf5', '#cbbba6', 0.8);
-    scene.add(hemiLight);
+    // 3-point Studio Lights (real cast shadows onto circular pedestal!)
+    scene.add(new THREE.HemisphereLight('#fffaf5', '#cbbba6', 0.85));
 
     const keyLight = new THREE.DirectionalLight('#fff8f0', 2.0);
-    keyLight.position.set(2.4, 4.2, 3.2);
+    keyLight.position.set(2.2, 4.2, 3.0);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.near = 0.5;
+    keyLight.shadow.camera.far = 12;
+    keyLight.shadow.camera.left = -1.2;
+    keyLight.shadow.camera.right = 1.2;
+    keyLight.shadow.camera.top = 2.2;
+    keyLight.shadow.camera.bottom = -0.3;
+    keyLight.shadow.bias = -0.0005;
     keyLight.shadow.radius = 4;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight('#ffe8f0', 1.1);
+    const rimLight = new THREE.DirectionalLight('#ffe8f0', 1.0);
     rimLight.position.set(-2.2, 2.8, -3.0);
     scene.add(rimLight);
 
-    // Sleek circular 3D studio pedestal matching the approved render
+    // Circular 3D Studio Pedestal
     const pedestalGroup = new THREE.Group();
     scene.add(pedestalGroup);
 
     const pedTopMat = new THREE.MeshStandardMaterial({
       color: LIGHTING.studio.pedestalColor,
-      roughness: 0.55,
+      roughness: 0.52,
       metalness: 0.03
     });
     const pedEdgeMat = new THREE.MeshStandardMaterial({
       color: LIGHTING.studio.pedestalEdge,
-      roughness: 0.45,
+      roughness: 0.42,
       metalness: 0.08
     });
 
@@ -502,30 +492,26 @@
     pedRing.position.y = -0.002;
     pedestalGroup.add(pedRing);
 
-    // Soft radial contact shadow right under her feet on the pedestal
+    // Subtle soft contact shadow under shoes on pedestal
     const shadowCanvas = document.createElement('canvas');
     shadowCanvas.width = 256;
     shadowCanvas.height = 256;
     const sCtx = shadowCanvas.getContext('2d');
-    const grad = sCtx.createRadialGradient(128, 128, 12, 128, 128, 120);
-    grad.addColorStop(0, 'rgba(28, 20, 18, 0.46)');
-    grad.addColorStop(0.45, 'rgba(28, 20, 18, 0.22)');
-    grad.addColorStop(1, 'rgba(28, 20, 18, 0.0)');
-    sCtx.fillStyle = grad;
+    const sGrad = sCtx.createRadialGradient(128, 128, 10, 128, 128, 115);
+    sGrad.addColorStop(0, 'rgba(28, 20, 18, 0.34)');
+    sGrad.addColorStop(0.5, 'rgba(28, 20, 18, 0.14)');
+    sGrad.addColorStop(1, 'rgba(28, 20, 18, 0.0)');
+    sCtx.fillStyle = sGrad;
     sCtx.fillRect(0, 0, 256, 256);
     const contactShadow = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.72, 0.56),
-      new THREE.MeshBasicMaterial({
-        map: new THREE.CanvasTexture(shadowCanvas),
-        transparent: true,
-        depthWrite: false
-      })
+      new THREE.PlaneGeometry(0.66, 0.54),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCanvas), transparent: true, depthWrite: false })
     );
     contactShadow.rotation.x = -Math.PI / 2;
     contactShadow.position.y = 0.002;
     pedestalGroup.add(contactShadow);
 
-    // Soft ambient studio floor fade below pedestal
+    // Pedestal ambient floor shadow
     const floorShadowCanvas = document.createElement('canvas');
     floorShadowCanvas.width = 256;
     floorShadowCanvas.height = 256;
@@ -538,11 +524,7 @@
     fCtx.fillRect(0, 0, 256, 256);
     const pedShadowMesh = new THREE.Mesh(
       new THREE.PlaneGeometry(1.75, 1.75),
-      new THREE.MeshBasicMaterial({
-        map: new THREE.CanvasTexture(floorShadowCanvas),
-        transparent: true,
-        depthWrite: false
-      })
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(floorShadowCanvas), transparent: true, depthWrite: false })
     );
     pedShadowMesh.rotation.x = -Math.PI / 2;
     pedShadowMesh.position.y = -0.068;
@@ -554,7 +536,7 @@
     const petalPos = new Float32Array(petalCount * 3);
     const petalSeeds = new Float32Array(petalCount);
     for (let i = 0; i < petalCount; i++) {
-      const r = 0.75 + Math.random() * 1.3;
+      const r = 0.72 + Math.random() * 1.25;
       const a = Math.random() * Math.PI * 2;
       petalPos[i * 3] = Math.cos(a) * r;
       petalPos[i * 3 + 1] = 0.15 + Math.random() * 2.0;
@@ -582,90 +564,77 @@
       size: 0.055,
       transparent: true,
       opacity: LIGHTING.studio.petalOpacity,
-      depthWrite: false,
-      blending: THREE.NormalBlending
+      depthWrite: false
     });
-    const petals = new THREE.Points(petalGeo, petalMat);
-    scene.add(petals);
+    scene.add(new THREE.Points(petalGeo, petalMat));
 
     // =========================================================================
-    // PHOTOREALISTIC 3D DEPTH-DISPLACED 360° CHARACTER ENGINE
+    // TRUE SOLID 90,000-TRIANGLE 3D HUMAN MESH WITH OBJECT-SPACE MULTI-VIEW PROJECTION
+    // Zero crossfade, zero ghosting, 100% continuous smooth 60 FPS 3D rotation!
     // =========================================================================
     const girlGroup = new THREE.Group();
     scene.add(girlGroup);
 
-    const CHAR_HEIGHT = 1.72;
-    const CHAR_WIDTH = CHAR_HEIGHT * (600 / 800); // exact 3:4 aspect
-    const DEPTH_SCALE = 0.24; // true 3D volumetric relief depth
+    const ORTHO_ANGLES = [0, 90, 180, 270];
 
-    const sharedUniforms = {
+    const meshUniforms = {
+      uTex0: { value: null }, uTex1: { value: null }, uTex2: { value: null }, uTex3: { value: null },
       uTime: { value: 0 },
       uMotion: { value: 1.0 },
-      uAmbientMul: { value: new THREE.Vector3(1, 1, 1) },
-      uKeyColor: { value: new THREE.Vector3(1, 0.97, 0.93) },
+      uAmbientMul: { value: new THREE.Vector3(1.08, 1.07, 1.06) },
+      uKeyColor: { value: new THREE.Vector3(1, 0.98, 0.95) },
       uKeyStrength: { value: 0.14 },
-      uRimColor: { value: new THREE.Vector3(1, 0.98, 0.95) },
+      uRimColor: { value: new THREE.Vector3(1, 0.99, 0.97) },
       uRimStrength: { value: 0.22 },
       uDressTint: { value: new THREE.Vector3(1, 1, 1) },
       uTintStrength: { value: 0.0 }
     };
 
-    const vertexShader = `
-      uniform sampler2D uDepthMap;
+    const meshVertShader = `
+      attribute vec4 aVis;
+
       uniform float uTime;
       uniform float uMotion;
-      uniform float uDepthScale;
 
-      varying vec2 vUv;
-      varying vec3 vWorldNormal;
+      varying vec3 vRestPos;
       varying vec3 vWorldPos;
+      varying vec3 vWorldNormal;
+      varying vec4 vVis;
 
       void main() {
-        vUv = uv;
-        float d = texture2D(uDepthMap, uv).r;
-
-        // Analytical surface normal from depth field gradients
-        vec2 texel = vec2(1.0 / 300.0, 1.0 / 400.0);
-        float dL = texture2D(uDepthMap, uv - vec2(texel.x * 2.0, 0.0)).r;
-        float dR = texture2D(uDepthMap, uv + vec2(texel.x * 2.0, 0.0)).r;
-        float dD = texture2D(uDepthMap, uv - vec2(0.0, texel.y * 2.0)).r;
-        float dU = texture2D(uDepthMap, uv + vec2(0.0, texel.y * 2.0)).r;
-
-        vec3 localNormal = normalize(vec3((dL - dR) * 2.2, (dD - dU) * 2.2, 0.65));
+        vRestPos = position;
+        vVis = aVis;
 
         vec3 pos = position;
-        // Center volumetric thickness around Z=0 so rotation axis runs right through spine
-        pos.z += (d - 0.35) * uDepthScale;
-
-        // Living breathing & gentle silk Ao Dai breeze
         if (uMotion > 0.01) {
-          float breath = sin(uTime * 1.85) * 0.006 * uMotion;
-          float chestMask = smoothstep(0.52, 0.72, uv.y) * smoothstep(0.95, 0.76, uv.y);
+          float yn = clamp(pos.y / 1.72, 0.0, 1.0);
+          float chestMask = smoothstep(0.56, 0.74, yn) * smoothstep(0.92, 0.78, yn);
+          float breath = sin(uTime * 1.85) * 0.0045 * uMotion;
           pos.y += breath * chestMask;
-          pos.z += breath * 1.4 * chestMask * d;
+          pos.xz *= (1.0 + breath * 1.8 * chestMask);
 
-          // Subtle organic head/upper posture sway
-          float sway = sin(uTime * 0.95) * 0.0045 * uMotion * smoothstep(0.15, 0.92, uv.y);
+          float sway = sin(uTime * 0.9) * 0.004 * uMotion * smoothstep(0.15, 0.95, yn);
           pos.x += sway;
 
-          // Delicate silk Ao Dai hem breeze wave
-          float skirtMask = smoothstep(0.48, 0.22, uv.y) * smoothstep(0.05, 0.14, uv.y);
-          float wave = sin(uTime * 2.5 + uv.x * 8.0 + uv.y * 4.0) * 0.011 * uMotion * skirtMask;
-          pos.z += wave;
-          pos.x += wave * 0.45;
+          float skirtMask = smoothstep(0.46, 0.22, yn) * smoothstep(0.06, 0.16, yn);
+          float breeze = sin(uTime * 2.4 + pos.x * 9.0 + pos.z * 7.0) * 0.0055 * uMotion * skirtMask;
+          pos.z += breeze;
+          pos.x += breeze * 0.4;
         }
 
-        vec4 worldPosition = modelMatrix * vec4(pos, 1.0);
-        vWorldPos = worldPosition.xyz;
-        vWorldNormal = normalize(mat3(modelMatrix) * localNormal);
-        gl_Position = projectionMatrix * viewMatrix * worldPosition;
+        vec4 wp = modelMatrix * vec4(pos, 1.0);
+        vWorldPos = wp.xyz;
+        vWorldNormal = normalize(mat3(modelMatrix) * normal);
+        gl_Position = projectionMatrix * viewMatrix * wp;
       }
     `;
 
-    const fragmentShader = `
-      uniform sampler2D uColorMap;
-      uniform sampler2D uDepthMap;
-      uniform float uOpacity;
+    const meshFragShader = `
+      uniform sampler2D uTex0;
+      uniform sampler2D uTex1;
+      uniform sampler2D uTex2;
+      uniform sampler2D uTex3;
+
       uniform vec3 uAmbientMul;
       uniform vec3 uKeyColor;
       uniform float uKeyStrength;
@@ -674,100 +643,94 @@
       uniform vec3 uDressTint;
       uniform float uTintStrength;
 
-      varying vec2 vUv;
-      varying vec3 vWorldNormal;
+      varying vec3 vRestPos;
       varying vec3 vWorldPos;
+      varying vec3 vWorldNormal;
+      varying vec4 vVis;
+
+      const float PIXEL_PITCH = 1.72 / 744.0;
+      const float CAM_DIST = 4.6;
+      const float Y_MID = 0.86;
+      const float INV_W = 1.0 / 600.0;
+      const float INV_H = 1.0 / 800.0;
+      const float BASE_Y_PX = 28.0;
+
+      vec2 projUV(vec3 p, float cosT, float sinT) {
+        float depth = p.x * sinT + p.z * cosT;
+        float u = p.x * cosT - p.z * sinT;
+        float pScale = CAM_DIST / (CAM_DIST - depth);
+        float px = 300.0 + (u * pScale) / PIXEL_PITCH;
+        float pyFromBottom = BASE_Y_PX + (Y_MID + (p.y - Y_MID) * pScale) / PIXEL_PITCH;
+        return vec2(px * INV_W, pyFromBottom * INV_H);
+      }
+
+      void accumView(sampler2D tex, float cosT, float sinT, float w, inout vec3 accCol, inout float accW) {
+        if (w < 0.004) return;
+        vec2 uv = projUV(vRestPos, cosT, sinT);
+        if (uv.x < 0.002 || uv.x > 0.998 || uv.y < 0.002 || uv.y > 0.998) return;
+        vec4 s = texture2D(tex, uv);
+        float aWeight = smoothstep(0.15, 0.85, s.a);
+        float ew = w * aWeight;
+        accCol += s.rgb * ew;
+        accW += ew;
+      }
 
       void main() {
-        vec4 tex = texture2D(uColorMap, vUv);
-        float alpha = tex.a * uOpacity;
-        if (alpha < 0.02) discard;
+        vec3 accCol = vec3(0.0);
+        float accW = 0.0;
 
-        vec3 col = tex.rgb;
+        // 4 crisp orthogonal views: 0 (Front), 90 (Left), 180 (Back), 270 (Right)
+        accumView(uTex0,  1.0,  0.0, vVis.x, accCol, accW);
+        accumView(uTex1,  0.0,  1.0, vVis.y, accCol, accW);
+        accumView(uTex2, -1.0,  0.0, vVis.z, accCol, accW);
+        accumView(uTex3,  0.0, -1.0, vVis.w, accCol, accW);
 
-        // Real-time silk Ao Dai color customizer (preserves fair skin, lips, & jet-black hair!)
+        vec3 col;
+        if (accW > 0.001) {
+          col = accCol / accW;
+        } else {
+          col = vRestPos.z >= 0.0
+            ? texture2D(uTex0, projUV(vRestPos, 1.0, 0.0)).rgb
+            : texture2D(uTex2, projUV(vRestPos, -1.0, 0.0)).rgb;
+        }
+
+        // Real-time silk Ao Dai tinting (preserves fair porcelain skin, lips, & jet-black hair!)
         if (uTintStrength > 0.01) {
+          float yn = clamp(vRestPos.y / 1.72, 0.0, 1.0);
           float lum = dot(col, vec3(0.299, 0.587, 0.114));
           float maxC = max(col.r, max(col.g, col.b));
           float minC = min(col.r, min(col.g, col.b));
           float sat = maxC - minC;
           float warmth = col.r - col.b;
 
-          // Silk is bright (lum > 0.44), low saturation (sat < 0.17), neutral ivory (warmth < 0.17)
           float isBright = smoothstep(0.42, 0.58, lum);
           float isNeutral = 1.0 - smoothstep(0.09, 0.18, sat);
           float notSkinWarm = 1.0 - smoothstep(0.11, 0.19, warmth);
-          // Exclude face/head region above mandarin collar (vUv.y > 0.785) and shoes (vUv.y < 0.075)
-          float bodyZone = smoothstep(0.815, 0.775, vUv.y) * smoothstep(0.055, 0.105, vUv.y);
+          float bodyZone = smoothstep(0.83, 0.785, yn) * smoothstep(0.055, 0.105, yn);
           float silkMask = isBright * isNeutral * notSkinWarm * bodyZone;
 
-          vec3 tinted = col * uDressTint * 1.03;
-          col = mix(col, tinted, silkMask * uTintStrength);
+          col = mix(col, col * uDressTint * 1.03, silkMask * uTintStrength);
         }
 
-        // Dynamic 3D Studio Lighting reacting to real surface normals & silhouette rim
+        // True 3D Studio Lighting on the real solid 3D surface normals
         vec3 N = normalize(vWorldNormal);
         vec3 V = normalize(cameraPosition - vWorldPos);
-        vec3 keyDir = normalize(vec3(0.55, 0.72, 0.65));
+        vec3 keyDir = normalize(vec3(0.55, 0.75, 0.65));
 
         float ndl = max(dot(N, keyDir), 0.0);
-        float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.4);
-
-        // Subtle specular silk sheen on highlights
+        float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.5);
         vec3 H = normalize(keyDir + V);
-        float spec = pow(max(dot(N, H), 0.0), 24.0) * 0.12;
+        float spec = pow(max(dot(N, H), 0.0), 26.0) * 0.12;
 
         vec3 lit = col * uAmbientMul;
         lit += col * uKeyColor * (ndl - 0.45) * uKeyStrength;
         lit += uRimColor * fresnel * uRimStrength * (0.45 + 0.55 * dot(col, vec3(0.33)));
         lit += uKeyColor * spec * uKeyStrength;
 
-        // Keep natural dynamic range
-        lit = clamp(lit, 0.0, 1.08);
-        gl_FragColor = vec4(lit, alpha);
+        gl_FragColor = vec4(clamp(lit, 0.0, 1.08), 1.0);
       }
     `;
 
-    const planeGeo = new THREE.PlaneGeometry(CHAR_WIDTH, CHAR_HEIGHT, 64, 96);
-    planeGeo.translate(0, CHAR_HEIGHT * 0.5 - 0.032, 0);
-
-    function createViewMesh() {
-      const mat = new THREE.ShaderMaterial({
-        transparent: true,
-        depthWrite: true,
-        side: THREE.DoubleSide,
-        uniforms: {
-          uColorMap: { value: null },
-          uDepthMap: { value: null },
-          uOpacity: { value: 0.0 },
-          uDepthScale: { value: DEPTH_SCALE },
-          uTime: sharedUniforms.uTime,
-          uMotion: sharedUniforms.uMotion,
-          uAmbientMul: sharedUniforms.uAmbientMul,
-          uKeyColor: sharedUniforms.uKeyColor,
-          uKeyStrength: sharedUniforms.uKeyStrength,
-          uRimColor: sharedUniforms.uRimColor,
-          uRimStrength: sharedUniforms.uRimStrength,
-          uDressTint: sharedUniforms.uDressTint,
-          uTintStrength: sharedUniforms.uTintStrength
-        },
-        vertexShader,
-        fragmentShader
-      });
-      const mesh = new THREE.Mesh(planeGeo, mat);
-      mesh.visible = false;
-      girlGroup.add(mesh);
-      return mesh;
-    }
-
-    const meshA = createViewMesh();
-    const meshB = createViewMesh();
-
-    const colorTextures = new Array(ANGLES.length);
-    const depthTextures = new Array(ANGLES.length);
-    let viewsReady = false;
-
-    const texLoader = new THREE.TextureLoader();
     const loadingEl = document.getElementById('loading');
     const loadingText = document.getElementById('loading-text');
     const toastEl = document.getElementById('toast');
@@ -780,12 +743,13 @@
       toastTimer = setTimeout(() => toastEl.classList.remove('show'), ms);
     }
 
-    function loadTex(url, isColor) {
+    const texLoader = new THREE.TextureLoader();
+    function loadTex(url) {
       return new Promise((resolve, reject) => {
         texLoader.load(
           url,
           (t) => {
-            if (isColor) t.colorSpace = THREE.SRGBColorSpace;
+            t.colorSpace = THREE.SRGBColorSpace;
             t.minFilter = THREE.LinearMipmapLinearFilter;
             t.magFilter = THREE.LinearFilter;
             t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -797,26 +761,91 @@
       });
     }
 
-    async function loadAllViews() {
-      let done = 0;
-      const total = ANGLES.length * 2;
-      const tasks = ANGLES.map((ang, i) => Promise.all([
-        loadTex(`./assets/views/v${ang}.webp`, true).then((t) => {
-          colorTextures[i] = t;
-          done++;
-          loadingText.textContent = `Đang tải 360° Thiếu Nữ Áo Dài (${Math.round((done / total) * 100)}%)...`;
-        }),
-        loadTex(`./assets/views/d${ang}.webp`, false).then((t) => {
-          depthTextures[i] = t;
-          done++;
+    function parseGirlMesh(arrayBuf) {
+      const dv = new DataView(arrayBuf);
+      const magic = String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3));
+      if (magic !== 'G3D4') throw new Error('Invalid mesh header: ' + magic);
+      const vertCount = dv.getUint32(4, true);
+      const triCount = dv.getUint32(8, true);
+      const useU32 = dv.getUint32(12, true);
+
+      let off = 16;
+      const positions = new Float32Array(vertCount * 3);
+      const qPos = new Int16Array(arrayBuf, off, vertCount * 3);
+      for (let i = 0; i < vertCount; i++) {
+        positions[i * 3]     = qPos[i * 3] / 32767.0;
+        positions[i * 3 + 1] = qPos[i * 3 + 1] / 32767.0 + 0.86;
+        positions[i * 3 + 2] = qPos[i * 3 + 2] / 32767.0;
+      }
+      off += vertCount * 3 * 2;
+
+      const normals = new Float32Array(vertCount * 3);
+      const qNorm = new Int8Array(arrayBuf, off, vertCount * 3);
+      for (let i = 0; i < vertCount * 3; i++) normals[i] = qNorm[i] / 127.0;
+      off += vertCount * 3;
+
+      const vis = new Float32Array(vertCount * 4);
+      const qVis = new Uint8Array(arrayBuf, off, vertCount * 4);
+      for (let i = 0; i < vertCount * 4; i++) vis[i] = qVis[i] / 255.0;
+      off += vertCount * 4;
+
+      const attrTotal = vertCount * (6 + 3 + 4);
+      const pad = (4 - (attrTotal % 4)) % 4;
+      off += pad;
+
+      const indices = useU32
+        ? new Uint32Array(arrayBuf, off, triCount * 3)
+        : new Uint16Array(arrayBuf, off, triCount * 3);
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geo.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
+      geo.setAttribute('aVis', new THREE.BufferAttribute(vis, 4));
+      geo.setIndex(new THREE.BufferAttribute(indices, 1));
+      geo.computeBoundingSphere();
+      return geo;
+    }
+
+    async function loadSolid3DCharacter() {
+      let progress = 0;
+      const total = ORTHO_ANGLES.length + 1;
+      const bump = () => {
+        progress++;
+        loadingText.textContent = `Đang tải mô hình 3D liên tục (${Math.round((progress / total) * 100)}%)...`;
+      };
+
+      const meshPromise = fetch('./assets/girl_mesh.bin?v=3')
+        .then((r) => {
+          if (!r.ok) throw new Error('Mesh HTTP ' + r.status);
+          return r.arrayBuffer();
         })
-      ]));
-      await Promise.all(tasks);
-      viewsReady = true;
+        .then((buf) => { bump(); return parseGirlMesh(buf); });
+
+      const texPromises = ORTHO_ANGLES.map((ang, i) =>
+        loadTex(`./assets/views/v${ang}.webp?v=3`).then((t) => {
+          meshUniforms[`uTex${i}`].value = t;
+          bump();
+          return t;
+        })
+      );
+
+      const [geo] = await Promise.all([meshPromise, ...texPromises]);
+
+      const mat = new THREE.ShaderMaterial({
+        uniforms: meshUniforms,
+        vertexShader: meshVertShader,
+        fragmentShader: meshFragShader
+      });
+
+      const girlMesh = new THREE.Mesh(geo, mat);
+      girlMesh.castShadow = true;
+      girlMesh.receiveShadow = false;
+      girlGroup.add(girlMesh);
+
       loadingEl.classList.add('hidden');
     }
 
-    // Optional external GLB loader (preserved so user can open any custom .glb anytime)
+    // Optional external GLB loader
     const gltfLoader = new GLTFLoader();
     const dracoLoader = new DRACOLoader();
     dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
@@ -824,16 +853,16 @@
 
     let customGlbRoot = null;
     let customMixer = null;
-    let mode = 'studio360'; // 'studio360' | 'glb'
+    let mode = 'solid3d';
 
-    function switchToStudio360() {
-      mode = 'studio360';
+    function switchToSolid3D() {
+      mode = 'solid3d';
       if (customGlbRoot) customGlbRoot.visible = false;
       girlGroup.visible = true;
       contactShadow.visible = true;
       document.getElementById('swatch-row').style.display = '';
       document.getElementById('btn-back-girl').style.display = 'none';
-      document.getElementById('model-title').textContent = 'Thiếu Nữ Việt Nam · Áo Dài Hoa Sen';
+      document.getElementById('model-title').textContent = 'Thiếu Nữ Việt Nam · Khối 3D Liên Tục';
       setCameraPreset('full');
     }
 
@@ -853,16 +882,13 @@
           const box = new THREE.Box3().setFromObject(root);
           const sz = new THREE.Vector3();
           box.getSize(sz);
-          const scale = sz.y > 0.001 ? 1.72 / sz.y : 1;
-          root.scale.multiplyScalar(scale);
+          root.scale.multiplyScalar(sz.y > 0.001 ? 1.72 / sz.y : 1);
           wrapper.updateMatrixWorld(true);
           const b2 = new THREE.Box3().setFromObject(root);
           const c2 = new THREE.Vector3();
           b2.getCenter(c2);
           root.position.set(-c2.x, -b2.min.y, -c2.z);
-          root.traverse((o) => {
-            if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
-          });
+          root.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
           customGlbRoot = wrapper;
           scene.add(customGlbRoot);
           if (gltf.animations?.length) {
@@ -887,7 +913,6 @@
       );
     }
 
-    // Lighting preset switch
     function applyLighting(key) {
       const p = LIGHTING[key] || LIGHTING.studio;
       bgUniforms.uTop.value.set(p.bgTop);
@@ -895,64 +920,76 @@
       scene.fog = new THREE.Fog(p.fog, 7, 22);
       pedTopMat.color.set(p.pedestalColor);
       pedEdgeMat.color.set(p.pedestalEdge);
-      sharedUniforms.uAmbientMul.value.set(...p.ambientMul);
-      sharedUniforms.uKeyColor.value.set(...p.keyColor);
-      sharedUniforms.uKeyStrength.value = p.keyStrength;
-      sharedUniforms.uRimColor.value.set(...p.rimColor);
-      sharedUniforms.uRimStrength.value = p.rimStrength;
+      meshUniforms.uAmbientMul.value.set(...p.ambientMul);
+      meshUniforms.uKeyColor.value.set(...p.keyColor);
+      meshUniforms.uKeyStrength.value = p.keyStrength;
+      meshUniforms.uRimColor.value.set(...p.rimColor);
+      meshUniforms.uRimStrength.value = p.rimStrength;
       renderer.toneMappingExposure = p.exposure;
       petalMat.color.set(p.petalColor);
       petalMat.opacity = p.petalOpacity;
     }
     applyLighting('studio');
 
-    // Smooth camera preset transitions
     let camLerp = null;
     function setCameraPreset(preset) {
       const isNarrow = window.innerWidth < 640;
       const curAz = Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z);
       let dist, camY, targetY;
       if (preset === 'face') {
-        dist = isNarrow ? 1.15 : 1.05;
-        camY = 1.52;
-        targetY = 1.46;
+        dist = isNarrow ? 1.25 : 1.08;
+        camY = 1.50;
+        targetY = 1.44;
       } else if (preset === 'portrait') {
-        dist = isNarrow ? 2.15 : 1.9;
-        camY = 1.24;
-        targetY = 1.12;
+        dist = isNarrow ? 2.45 : 2.15;
+        camY = 1.28;
+        targetY = 1.18;
       } else {
-        // Full body framed cleanly ABOVE the bottom dock (including shoes & pedestal!)
         dist = isNarrow ? 4.65 : 4.25;
-        camY = 0.84;
+        camY = 0.86;
         targetY = 0.46;
       }
-      const endPos = new THREE.Vector3(Math.sin(curAz) * dist, camY, Math.cos(curAz) * dist);
-      const endTarget = new THREE.Vector3(0, targetY, 0);
       camLerp = {
         startPos: camera.position.clone(),
-        endPos,
+        endPos: new THREE.Vector3(Math.sin(curAz) * dist, camY, Math.cos(curAz) * dist),
         startTarget: controls.target.clone(),
-        endTarget,
+        endTarget: new THREE.Vector3(0, targetY, 0),
         t: 0
       };
     }
 
-    // Set initial framing for screen aspect
+    // Initial full-body framing clearing the bottom dock
     {
       const isNarrow = window.innerWidth < 640;
-      camera.position.set(0, 0.84, isNarrow ? 4.65 : 4.25);
+      camera.position.set(0, 0.86, isNarrow ? 4.65 : 4.25);
       controls.target.set(0, 0.46, 0);
       controls.update();
     }
 
-    // UI event wiring
+    // Debug hook for testing specific angles smoothly
+    window.__setCameraAngle = (deg, preset = 'full') => {
+      controls.autoRotate = false;
+      btnRotate.classList.remove('active');
+      btnRotate.textContent = '🔄 Tự xoay: TẮT';
+      camLerp = null;
+      const rad = (deg * Math.PI) / 180;
+      const isNarrow = window.innerWidth < 640;
+      const dist = preset === 'face' ? 0.92 : (preset === 'portrait' ? 1.85 : (isNarrow ? 4.65 : 4.25));
+      const camY = preset === 'face' ? 1.54 : (preset === 'portrait' ? 1.24 : 0.86);
+      const targetY = preset === 'face' ? 1.48 : (preset === 'portrait' ? 1.12 : 0.46);
+      camera.position.set(Math.sin(rad) * dist, camY, Math.cos(rad) * dist);
+      controls.target.set(0, targetY, 0);
+      controls.update();
+    };
+
+    // UI event bindings
     document.querySelectorAll('.swatch').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.swatch').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         const rgb = btn.dataset.tint.split(',').map(Number);
-        sharedUniforms.uDressTint.value.set(rgb[0], rgb[1], rgb[2]);
-        sharedUniforms.uTintStrength.value = Number(btn.dataset.strength);
+        meshUniforms.uDressTint.value.set(rgb[0], rgb[1], rgb[2]);
+        meshUniforms.uTintStrength.value = Number(btn.dataset.strength);
       });
     });
 
@@ -983,7 +1020,7 @@
     let motionOn = true;
     btnMotion.addEventListener('click', () => {
       motionOn = !motionOn;
-      sharedUniforms.uMotion.value = motionOn ? 1.0 : 0.0;
+      meshUniforms.uMotion.value = motionOn ? 1.0 : 0.0;
       btnMotion.classList.toggle('active', motionOn);
       btnMotion.textContent = `🍃 Gió & Thở: ${motionOn ? 'BẬT' : 'TẮT'}`;
     });
@@ -1001,9 +1038,8 @@
       if (e.target.files?.[0]) openLocalGlb(e.target.files[0]);
       fileInput.value = '';
     });
-    document.getElementById('btn-back-girl').addEventListener('click', switchToStudio360);
+    document.getElementById('btn-back-girl').addEventListener('click', switchToSolid3D);
 
-    // Pause auto-rotate briefly while user drags so manual inspection feels responsive
     controls.addEventListener('start', () => { camLerp = null; });
 
     window.addEventListener('resize', () => {
@@ -1012,12 +1048,6 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    // Smoothstep helper
-    function smoothstep(e0, e1, x) {
-      const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
-      return t * t * (3 - 2 * t);
-    }
-
     const angleTag = document.getElementById('angle-tag');
     const clock = new THREE.Clock();
 
@@ -1025,7 +1055,7 @@
       requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.elapsedTime;
-      sharedUniforms.uTime.value = elapsed;
+      meshUniforms.uTime.value = elapsed;
 
       if (camLerp) {
         camLerp.t = Math.min(1, camLerp.t + dt * 3.0);
@@ -1037,7 +1067,12 @@
 
       controls.update();
 
-      // Drift floating petals gently
+      const dx = camera.position.x - controls.target.x;
+      const dz = camera.position.z - controls.target.z;
+      let az = Math.atan2(dx, dz);
+      if (az < 0) az += Math.PI * 2;
+      angleTag.textContent = `${Math.round((az * 180) / Math.PI) % 360}°`;
+
       const pArr = petalGeo.attributes.position.array;
       for (let i = 0; i < petalCount; i++) {
         pArr[i * 3 + 1] -= dt * 0.08;
@@ -1046,62 +1081,15 @@
       }
       petalGeo.attributes.position.needsUpdate = true;
 
-      if (mode === 'glb' && customMixer) {
-        customMixer.update(dt);
-      }
-
-      // Update 360° 3D Depth-Sculpted Multi-View Character
-      if (mode === 'studio360' && viewsReady) {
-        const dx = camera.position.x - controls.target.x;
-        const dz = camera.position.z - controls.target.z;
-        let az = Math.atan2(dx, dz); // [-PI, PI], 0 = front (+Z)
-        if (az < 0) az += Math.PI * 2;
-        const deg = (az * 180) / Math.PI;
-        angleTag.textContent = `${Math.round(deg) % 360}°`;
-
-        const step = 45;
-        const idxA = Math.floor(deg / step) % ANGLES.length;
-        const idxB = (idxA + 1) % ANGLES.length;
-        const frac = (deg - idxA * step) / step; // [0..1)
-
-        // Crisp hold near calibrated angles + silky blend in the middle band
-        const wB = smoothstep(0.24, 0.76, frac);
-        const wA = 1.0 - wB;
-
-        // Subtle physical 3D parallax offset so the depth-sculpted mesh visibly turns in 3D!
-        const radA = (idxA * step * Math.PI) / 180;
-        const radB = ((idxA + 1) * step * Math.PI) / 180;
-        const deltaA = az - radA;
-        const deltaB = az - radB;
-
-        meshA.visible = wA > 0.01;
-        meshB.visible = wB > 0.01;
-
-        if (meshA.visible) {
-          meshA.material.uniforms.uColorMap.value = colorTextures[idxA];
-          meshA.material.uniforms.uDepthMap.value = depthTextures[idxA];
-          meshA.material.uniforms.uOpacity.value = wA;
-          // Partial follow gives real ~14 deg true-3D volumetric rotation inside each 45 deg sector
-          meshA.rotation.y = az - deltaA * 0.42;
-          meshA.material.depthWrite = wA >= wB;
-          meshA.renderOrder = wA >= wB ? 1 : 2;
-        }
-        if (meshB.visible) {
-          meshB.material.uniforms.uColorMap.value = colorTextures[idxB];
-          meshB.material.uniforms.uDepthMap.value = depthTextures[idxB];
-          meshB.material.uniforms.uOpacity.value = wB;
-          meshB.rotation.y = az - deltaB * 0.42;
-          meshB.material.depthWrite = wB > wA;
-          meshB.renderOrder = wB > wA ? 1 : 2;
-        }
-      }
+      if (mode === 'glb' && customMixer) customMixer.update(dt);
 
       renderer.render(scene, camera);
     }
 
-    loadAllViews().catch(() => {
+    loadSolid3DCharacter().catch((err) => {
+      console.error(err);
       loadingEl.classList.add('hidden');
-      showToast('Không tải được dữ liệu góc xoay 3D. Vui lòng tải lại trang.');
+      showToast('Không tải được khối 3D. Vui lòng tải lại trang.');
     });
     animate();
   </script>
