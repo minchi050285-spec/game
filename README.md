@@ -1,15 +1,12 @@
-# 3D Studio - Nhân Vật Người Thật (.GLB)
+# Thiếu Nữ Việt Nam 3D Studio - Áo Dài Hoa Sen
 
-Trình xem mô hình 3D người thật bằng **Three.js + PBR Studio Lighting** tối ưu cho điện thoại.
+Trình xem mô hình 3D thiếu nữ Việt Nam chân thật (xoay 360° trên nền Three.js + shader chiều sâu 3D), tối ưu mượt mà cho điện thoại.
+
+- **Mở trực tiếp:** https://minchi050285-spec.github.io/game/
 
 ## Tính năng
-- **Ánh sáng Studio chân thật (IBL + ACES Filmic + bóng đổ mềm):** 4 chế độ (*Studio Sáng, Hoàng Hôn, Chân Dung Tối, Hồng Phấn*).
-- **Mở file `.glb` trực tiếp trên điện thoại:** Bấm **📁 Mở file .GLB** hoặc dán link trực tiếp.
-- **Tự động nhận model trong repo:** Upload file của bạn vào `models/girl.glb` để web tự hiển thị làm mặc định.
-- **Tự động chạy chuyển động (Animation):** Hỗ trợ sẵn model có xương và chuyển động (Mixamo, Ready Player Me, Sketchfab, Blender) cùng bộ giải nén Draco.
-- **Góc máy chụp ảnh:** Chuyển mượt giữa *Toàn thân*, *Nửa người*, và *Cận mặt*.
-
-## Cách mở xem trên điện thoại (GitHub Pages)
-1. Vào **Settings → Pages** của repo này.
-2. Chọn **Branch: `main`** → **Save**.
-3. Mở link GitHub Pages trên điện thoại để xem và thử file `.glb`.
+- **Xoay 360° chân thật như người:** 8 góc xoay đồng nhất kèm bản đồ chiều sâu 3D (`assets/views/`), chỉ ~177 KB tải siêu nhanh trên điện thoại.
+- **Đổi 5 màu Áo Dài lụa thời gian thực:** *Trắng Hoa Sen, Hồng Phấn, Xanh Ngọc, Vàng Hoàng Gia, Tím Huế* — giữ nguyên làn da trắng sáng và mái tóc đen tự nhiên.
+- **4 chế độ ánh sáng Studio:** *Studio Sáng, Hoàng Hôn, Chân Dung Tối, Hồng Phấn* kèm cánh hoa bay 3D.
+- **Chuyển động tự nhiên:** Hiệu ứng nhịp thở nhẹ, tà áo dài lay nhẹ theo gió và tự xoay 360°.
+- **Hỗ trợ mở thêm file `.glb`:** Bấm **📁 Mở .GLB** để tải bất kỳ mô hình 3D nào từ điện thoại.
