@@ -593,14 +593,14 @@
       const h = modelHeight || 1.7;
       let targetPos, targetLook;
       if (preset === 'face') {
-        targetLook = new THREE.Vector3(0, h * 0.88, 0);
-        targetPos = new THREE.Vector3(0, h * 0.89, h * 0.56);
+        targetLook = new THREE.Vector3(0, h * 0.86, 0);
+        targetPos = new THREE.Vector3(0, h * 0.88, h * 0.62);
       } else if (preset === 'portrait') {
-        targetLook = new THREE.Vector3(0, h * 0.72, 0);
-        targetPos = new THREE.Vector3(0, h * 0.76, h * 1.12);
+        targetLook = new THREE.Vector3(0, h * 0.64, 0);
+        targetPos = new THREE.Vector3(0, h * 0.72, h * 1.25);
       } else {
-        targetLook = new THREE.Vector3(0, h * 0.54, 0);
-        targetPos = new THREE.Vector3(0, h * 0.68, h * 1.95);
+        targetLook = new THREE.Vector3(0, h * 0.38, 0);
+        targetPos = new THREE.Vector3(0, h * 0.68, h * 2.35);
       }
       camLerp = {
         startPos: camera.position.clone(),
