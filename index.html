@@ -2,125 +2,291 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>3D Thiếu Nữ Việt Nam - Áo Dài</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D Studio - Nhân Vật Người Thật (.GLB)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2318141c'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    :root {
+      --glass-bg: rgba(18, 16, 22, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --text-main: #f8f5fa;
+      --text-muted: rgba(248, 245, 250, 0.68);
+      --accent: #e86b99;
+      --accent-soft: rgba(232, 107, 153, 0.22);
+    }
     html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 50% 25%, #fff5f8 0%, #fde2ec 45%, #f5d0e6 100%);
-      color: #2d1b2e;
+      background: #141218;
+      color: var(--text-main);
     }
-    #canvas-container {
-      width: 100%;
-      height: 100%;
+    #canvas-wrap {
+      position: fixed;
+      inset: 0;
       touch-action: none;
     }
-    .header {
+
+    /* Top bar */
+    .topbar {
       position: fixed;
       top: 12px;
       left: 12px;
       right: 12px;
-      pointer-events: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       z-index: 10;
+      pointer-events: none;
     }
-    .badge {
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      padding: 8px 14px;
-      border-radius: 999px;
-      box-shadow: 0 4px 16px rgba(120, 40, 80, 0.12);
-      font-size: 13px;
-      font-weight: 600;
-      color: #7c2d50;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-    }
-    .controls {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 460px;
-      background: rgba(255, 255, 255, 0.84);
+    .pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--glass-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-radius: 18px;
-      padding: 12px 14px;
-      box-shadow: 0 8px 28px rgba(120, 40, 80, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+    }
+    .icon-btn {
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+      border: 1px solid var(--glass-border);
+    }
+    .icon-btn:active { transform: scale(0.95); }
+    .primary-pill {
+      background: linear-gradient(135deg, #e86b99, #c44577);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #fff;
+    }
+
+    /* Bottom control dock */
+    .dock {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 20px);
+      max-width: 500px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
       z-index: 10;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
+      transition: transform 0.25s ease;
+    }
+    .dock.collapsed .dock-body { display: none; }
+    .dock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .model-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .model-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .dock-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
     .row {
       display: flex;
+      gap: 6px;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
       flex-wrap: wrap;
     }
-    .colors {
+    .row-scroll {
       display: flex;
-      gap: 8px;
-      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
     }
-    .color-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .color-btn.active {
-      transform: scale(1.18);
-      box-shadow: 0 0 0 2.5px #b03060;
-    }
-    .toggle-btn {
-      flex: 1;
-      min-width: 82px;
-      padding: 7px 10px;
-      border: 1px solid rgba(176, 48, 96, 0.25);
+    .row-scroll::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      padding: 7px 11px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.9);
-      color: #6b2140;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .toggle-btn.active {
-      background: #c23b6f;
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
       color: #fff;
-      border-color: #c23b6f;
-    }
-    .label {
-      font-size: 12px;
       font-weight: 600;
-      color: #6b2140;
     }
-    .loading {
+    .chip:active { transform: scale(0.96); }
+    .grow { flex: 1; text-align: center; min-width: 72px; }
+    select.chip {
+      appearance: none;
+      padding-right: 24px;
+      background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%);
+      background-position: calc(100% - 13px) 50%, calc(100% - 8px) 50%;
+      background-size: 5px 5px;
+      background-repeat: no-repeat;
+    }
+    select.chip option { background: #1e1b24; color: #fff; }
+
+    /* Loading overlay */
+    .overlay {
       position: fixed;
       inset: 0;
+      background: rgba(15, 13, 19, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 245, 248, 0.9);
-      z-index: 20;
-      font-size: 14px;
-      color: #7c2d50;
+      gap: 12px;
+      z-index: 30;
+      transition: opacity 0.25s ease;
+    }
+    .overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text {
+      font-size: 13.5px;
       font-weight: 600;
-      transition: opacity 0.3s ease;
+      color: #fff;
+      text-align: center;
+      padding: 0 24px;
+    }
+
+    /* Dropzone highlight */
+    .drop-hint {
+      position: fixed;
+      inset: 16px;
+      border: 2px dashed var(--accent);
+      border-radius: 24px;
+      background: rgba(20, 14, 24, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      z-index: 40;
+      pointer-events: none;
+    }
+    .drop-hint.show { display: flex; }
+
+    /* Guide Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: #1c1923;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 18px;
+      color: #f4eff7;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+    .modal h2 { font-size: 16px; color: #fff; }
+    .modal p, .modal li { font-size: 13px; line-height: 1.5; color: rgba(244, 239, 247, 0.84); }
+    .modal ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .modal code {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #ff9ec2;
+    }
+    .url-box {
+      display: flex;
+      gap: 6px;
+    }
+    .url-box input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 9px 11px;
+      color: #fff;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .url-box input:focus { border-color: var(--accent); }
+    .toast {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(24, 20, 30, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 45;
+      max-width: 90%;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
   <script type="importmap">
@@ -133,344 +299,607 @@
   </script>
 </head>
 <body>
-  <div id="loading" class="loading">Đang tải mô hình 3D...</div>
-  <div id="canvas-container"></div>
+  <div id="canvas-wrap"></div>
+  <div id="drop-hint" class="drop-hint">Thả file .GLB hoặc .GLTF vào đây</div>
+  <div id="toast" class="toast"></div>
 
-  <div class="header">
-    <div class="badge">🇻🇳 Thiếu Nữ Áo Dài 3D</div>
-    <div class="badge" style="font-weight:500;">Vuốt để xoay · Chụm để zoom</div>
+  <div id="loading" class="overlay">
+    <div class="spinner"></div>
+    <div id="loading-text" class="loading-text">Đang tải nhân vật 3D người thật...</div>
   </div>
 
-  <div class="controls">
-    <div class="row">
-      <span class="label">Màu Áo Dài:</span>
-      <div class="colors" id="color-picker">
-        <button class="color-btn active" data-ao="#fff9fa" data-pants="#f8e8ee" data-name="Trắng tinh khôi" style="background:#fff9fa;"></button>
-        <button class="color-btn" data-ao="#f9a8c4" data-pants="#fff5f8" data-name="Hồng phấn" style="background:#f9a8c4;"></button>
-        <button class="color-btn" data-ao="#7ec8c4" data-pants="#f0fbfa" data-name="Xanh ngọc" style="background:#7ec8c4;"></button>
-        <button class="color-btn" data-ao="#d1344b" data-pants="#fff8f0" data-name="Đỏ lễ hội" style="background:#d1344b;"></button>
-        <button class="color-btn" data-ao="#a78bca" data-pants="#f6f2fb" data-name="Tím Huế" style="background:#a78bca;"></button>
+  <input id="file-input" type="file" accept=".glb,.gltf" hidden />
+
+  <div class="topbar">
+    <button id="btn-upload" class="pill icon-btn primary-pill">📁 Mở file .GLB</button>
+    <div style="display:flex; gap:6px;">
+      <button id="btn-url" class="pill icon-btn">🔗 Link GLB</button>
+      <button id="btn-guide" class="pill icon-btn">?</button>
+    </div>
+  </div>
+
+  <div id="dock" class="dock">
+    <div class="dock-header">
+      <div style="min-width:0;">
+        <div id="model-name" class="model-name">Đang khởi tạo Studio 3D...</div>
+        <div id="model-sub" class="model-sub">Vuốt xoay 360° · Chụm phóng to · 2 ngón di chuyển</div>
+      </div>
+      <button id="btn-collapse" class="chip" style="padding:5px 10px;">Thu gọn</button>
+    </div>
+
+    <div class="dock-body">
+      <!-- Model selector -->
+      <div class="row-scroll" id="sample-row">
+        <button class="chip active" data-sample="michelle">Mẫu Nữ Thực Tế</button>
+        <button class="chip" data-sample="rpm">Mẫu Avatar 3D</button>
+        <button class="chip" data-sample="repo">File models/girl.glb</button>
+      </div>
+
+      <!-- Camera presets -->
+      <div class="row">
+        <button class="chip grow active" data-cam="full">Toàn thân</button>
+        <button class="chip grow" data-cam="portrait">Nửa người</button>
+        <button class="chip grow" data-cam="face">Cận mặt</button>
+      </div>
+
+      <!-- Studio Lighting presets -->
+      <div class="row-scroll" id="light-row">
+        <button class="chip active" data-light="bright">☀️ Studio Sáng</button>
+        <button class="chip" data-light="sunset">🌅 Hoàng Hôn</button>
+        <button class="chip" data-light="editorial">🎬 Chân Dung Tối</button>
+        <button class="chip" data-light="rose">🌸 Hồng Phấn</button>
+      </div>
+
+      <!-- Animation & Rotate controls -->
+      <div class="row">
+        <select id="anim-select" class="chip grow" style="display:none;"></select>
+        <button id="btn-play" class="chip grow active" style="display:none;">⏸ Tạm dừng</button>
+        <button id="btn-rotate" class="chip grow">🔄 Tự xoay: TẮT</button>
       </div>
     </div>
-    <div class="row">
-      <button class="toggle-btn active" id="btn-hat">Nón lá: BẬT</button>
-      <button class="toggle-btn active" id="btn-breeze">Gió nhẹ: BẬT</button>
-      <button class="toggle-btn active" id="btn-rotate">Tự xoay: BẬT</button>
-      <button class="toggle-btn" id="btn-reset">Đặt lại góc</button>
+  </div>
+
+  <!-- URL / Guide Modal -->
+  <div id="modal-backdrop" class="modal-backdrop">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Tải Model 3D Người Thật (.GLB)</h2>
+        <button id="btn-close-modal" class="chip" style="padding:4px 10px;">✕</button>
+      </div>
+
+      <div>
+        <p style="margin-bottom:6px;">Dán link trực tiếp file <code>.glb</code> (hỗ trợ Ready Player Me, GitHub raw, CDN...):</p>
+        <div class="url-box">
+          <input id="url-input" type="url" placeholder="https://.../vietnamese-girl.glb" />
+          <button id="btn-load-url" class="chip active">Tải</button>
+        </div>
+      </div>
+
+      <div>
+        <p style="font-weight:600; color:#fff; margin-bottom:6px;">Cách đưa nhân vật Nữ Việt Nam (Áo dài) thật vào:</p>
+        <ul>
+          <li><strong>Cách 1 (Nhanh nhất trên điện thoại):</strong> Tải file <code>.glb</code> miễn phí từ <strong>Sketchfab</strong> (tìm <em>"ao dai"</em> hoặc <em>"asian female"</em> → bật <em>Downloadable</em>) hoặc tạo bằng <strong>Ready Player Me</strong> / <strong>Mixamo</strong>, rồi bấm <strong>📁 Mở file .GLB</strong> ở góc trên.</li>
+          <li><strong>Cách 2 (Lưu cố định lên GitHub):</strong> Vào repo <code>minchi050285-spec/game</code> → thư mục <code>models/</code> → Upload file và đặt tên <code>girl.glb</code>. Trang web sẽ tự động tải nhân vật đó làm mặc định.</li>
+        </ul>
+      </div>
     </div>
   </div>
 
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-    const container = document.getElementById('canvas-container');
+    const SAMPLES = {
+      michelle: {
+        name: 'Mẫu Nữ Thực Tế (Mixamo / Three.js)',
+        url: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/Michelle.glb'
+      },
+      rpm: {
+        name: 'Mẫu Avatar 3D (Ready Player Me)',
+        url: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/models/gltf/readyplayer.me.glb'
+      },
+      repo: {
+        name: 'Nhân vật riêng (models/girl.glb)',
+        url: './models/girl.glb'
+      }
+    };
+
+    const LIGHTING_PRESETS = {
+      bright: {
+        bg: '#eae4df',
+        fog: '#eae4df',
+        envIntensity: 0.95,
+        exposure: 1.05,
+        keyColor: '#fff6ec',
+        keyInt: 2.2,
+        fillColor: '#dce8ff',
+        fillInt: 0.9,
+        rimColor: '#ffffff',
+        rimInt: 1.1,
+        floorColor: '#ded7d0',
+        shadowOpacity: 0.28
+      },
+      sunset: {
+        bg: '#2b1d24',
+        fog: '#2b1d24',
+        envIntensity: 0.72,
+        exposure: 1.08,
+        keyColor: '#ffba7a',
+        keyInt: 2.6,
+        fillColor: '#7a8cff',
+        fillInt: 0.65,
+        rimColor: '#ff7fa8',
+        rimInt: 1.8,
+        floorColor: '#23171e',
+        shadowOpacity: 0.42
+      },
+      editorial: {
+        bg: '#121116',
+        fog: '#121116',
+        envIntensity: 0.55,
+        exposure: 1.12,
+        keyColor: '#fff2e6',
+        keyInt: 2.4,
+        fillColor: '#5c72a8',
+        fillInt: 0.55,
+        rimColor: '#ffd4e5',
+        rimInt: 2.1,
+        floorColor: '#16141c',
+        shadowOpacity: 0.55
+      },
+      rose: {
+        bg: '#f5dde6',
+        fog: '#f5dde6',
+        envIntensity: 0.95,
+        exposure: 1.04,
+        keyColor: '#fff8f4',
+        keyInt: 2.0,
+        fillColor: '#ffd6e6',
+        fillInt: 1.0,
+        rimColor: '#ffffff',
+        rimInt: 1.25,
+        floorColor: '#ebd0dc',
+        shadowOpacity: 0.25
+      }
+    };
+
+    // Scene & Renderer
+    const wrap = document.getElementById('canvas-wrap');
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog('#fce4ee', 7, 18);
 
-    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 50);
-    const defaultCamPos = new THREE.Vector3(0, 1.48, 3.8);
-    camera.position.copy(defaultCamPos);
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.05, 80);
+    camera.position.set(0, 1.32, 3.15);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
-    container.appendChild(renderer.domElement);
+    wrap.appendChild(renderer.domElement);
 
+    // Realistic PBR Studio Environment (IBL)
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = envTex;
+
+    // Controls
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.target.set(0, 1.05, 0);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    controls.minDistance = 1.6;
-    controls.maxDistance = 7;
+    controls.minDistance = 0.55;
+    controls.maxDistance = 6.5;
     controls.maxPolarAngle = Math.PI * 0.51;
-    controls.autoRotate = true;
-    controls.autoRotateSpeed = 1.2;
-    controls.update();
+    controls.target.set(0, 0.98, 0);
+    controls.autoRotate = false;
+    controls.autoRotateSpeed = 1.1;
 
-    // Lighting
-    const hemiLight = new THREE.HemisphereLight('#fff5fa', '#e8c4d4', 1.25);
-    hemiLight.position.set(0, 5, 0);
+    // 3-point Studio Lights
+    const hemiLight = new THREE.HemisphereLight('#ffffff', '#9e8f88', 0.55);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight('#fff8f0', 1.6);
-    keyLight.position.set(3, 5, 4);
+    const isMobile = window.innerWidth < 768;
+    const keyLight = new THREE.DirectionalLight('#fff6ec', 2.2);
+    keyLight.position.set(2.4, 4.2, 3.2);
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.camera.near = 1;
-    keyLight.shadow.camera.far = 15;
-    keyLight.shadow.radius = 4;
+    const shadowSize = isMobile ? 1024 : 2048;
+    keyLight.shadow.mapSize.set(shadowSize, shadowSize);
+    keyLight.shadow.camera.near = 0.5;
+    keyLight.shadow.camera.far = 14;
+    keyLight.shadow.camera.left = -2;
+    keyLight.shadow.camera.right = 2;
+    keyLight.shadow.camera.top = 2.6;
+    keyLight.shadow.camera.bottom = -0.5;
+    keyLight.shadow.bias = -0.0004;
+    keyLight.shadow.normalBias = 0.02;
+    keyLight.shadow.radius = 3.5;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight('#ffc2d8', 0.9);
-    rimLight.position.set(-3, 3, -3);
+    const fillLight = new THREE.DirectionalLight('#dce8ff', 0.9);
+    fillLight.position.set(-3.0, 2.2, 2.0);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight('#ffffff', 1.1);
+    rimLight.position.set(-1.2, 2.8, -3.2);
     scene.add(rimLight);
 
-    // Stage floor
-    const stageGeo = new THREE.CylinderGeometry(1.15, 1.22, 0.08, 64);
-    const stageMat = new THREE.MeshStandardMaterial({
-      color: '#fff8fb',
-      roughness: 0.35,
-      metalness: 0.05
-    });
-    const stage = new THREE.Mesh(stageGeo, stageMat);
-    stage.position.y = -0.04;
-    stage.receiveShadow = true;
-    scene.add(stage);
-
-    const ringGeo = new THREE.RingGeometry(1.12, 1.15, 64);
-    const ringMat = new THREE.MeshBasicMaterial({ color: '#e8a2bc', side: THREE.DoubleSide });
-    const ring = new THREE.Mesh(ringGeo, ringMat);
-    ring.rotation.x = -Math.PI / 2;
-    ring.position.y = 0.002;
-    scene.add(ring);
-
-    // Materials
-    const skinMat = new THREE.MeshStandardMaterial({ color: '#ffdfcc', roughness: 0.52, metalness: 0.02 });
-    const hairMat = new THREE.MeshStandardMaterial({ color: '#1b1418', roughness: 0.38, metalness: 0.12 });
-    const aoMat = new THREE.MeshStandardMaterial({
-      color: '#fff9fa',
-      roughness: 0.42,
-      metalness: 0.06,
-      side: THREE.DoubleSide
-    });
-    const pantsMat = new THREE.MeshStandardMaterial({
-      color: '#f8e8ee',
-      roughness: 0.48,
+    // Studio floor + soft shadow catcher
+    const floorMat = new THREE.MeshStandardMaterial({
+      color: '#ded7d0',
+      roughness: 0.82,
       metalness: 0.04
     });
-    const shoeMat = new THREE.MeshStandardMaterial({ color: '#3b242c', roughness: 0.4, metalness: 0.1 });
-    const lipMat = new THREE.MeshStandardMaterial({ color: '#e06b7f', roughness: 0.32 });
-    const blushMat = new THREE.MeshBasicMaterial({ color: '#ff8da6', transparent: true, opacity: 0.36 });
-    const hatMat = new THREE.MeshStandardMaterial({
-      color: '#e6c993',
-      roughness: 0.72,
-      metalness: 0.02,
-      side: THREE.DoubleSide
-    });
+    const floorMesh = new THREE.Mesh(new THREE.CircleGeometry(12, 64), floorMat);
+    floorMesh.rotation.x = -Math.PI / 2;
+    floorMesh.position.y = -0.002;
+    floorMesh.receiveShadow = true;
+    scene.add(floorMesh);
 
-    // Character Root
-    const girl = new THREE.Group();
-    scene.add(girl);
+    const shadowMat = new THREE.ShadowMaterial({ opacity: 0.28 });
+    const shadowFloor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), shadowMat);
+    shadowFloor.rotation.x = -Math.PI / 2;
+    shadowFloor.receiveShadow = true;
+    scene.add(shadowFloor);
 
-    // Helper: create rounded capsule mesh
-    function addMesh(parent, geo, mat, pos, rot = [0, 0, 0], cast = true) {
-      const m = new THREE.Mesh(geo, mat);
-      m.position.set(...pos);
-      m.rotation.set(...rot);
-      m.castShadow = cast;
-      m.receiveShadow = true;
-      parent.add(m);
-      return m;
+    // Subtle studio pedestal ring
+    const ringMesh = new THREE.Mesh(
+      new THREE.RingGeometry(0.68, 0.70, 64),
+      new THREE.MeshBasicMaterial({ color: '#e86b99', transparent: true, opacity: 0.45, side: THREE.DoubleSide })
+    );
+    ringMesh.rotation.x = -Math.PI / 2;
+    ringMesh.position.y = 0.002;
+    scene.add(ringMesh);
+
+    function applyLighting(presetKey) {
+      const p = LIGHTING_PRESETS[presetKey] || LIGHTING_PRESETS.bright;
+      scene.background = new THREE.Color(p.bg);
+      scene.fog = new THREE.Fog(p.fog, 5.5, 16);
+      scene.environmentIntensity = p.envIntensity;
+      renderer.toneMappingExposure = p.exposure;
+      keyLight.color.set(p.keyColor);
+      keyLight.intensity = p.keyInt;
+      fillLight.color.set(p.fillColor);
+      fillLight.intensity = p.fillInt;
+      rimLight.color.set(p.rimColor);
+      rimLight.intensity = p.rimInt;
+      floorMat.color.set(p.floorColor);
+      shadowMat.opacity = p.shadowOpacity;
     }
+    applyLighting('bright');
 
-    // --- LEGS & SILK PANTS (Quần lụa) ---
-    const leftLeg = addMesh(girl, new THREE.CylinderGeometry(0.088, 0.115, 0.86, 20), pantsMat, [-0.085, 0.46, 0]);
-    const rightLeg = addMesh(girl, new THREE.CylinderGeometry(0.088, 0.115, 0.86, 20), pantsMat, [0.085, 0.46, 0]);
-    addMesh(girl, new THREE.SphereGeometry(0.055, 16, 12), shoeMat, [-0.085, 0.032, 0.035]).scale.set(0.85, 0.55, 1.45);
-    addMesh(girl, new THREE.SphereGeometry(0.055, 16, 12), shoeMat, [0.085, 0.032, 0.035]).scale.set(0.85, 0.55, 1.45);
+    // Loaders (GLTF + Draco)
+    const gltfLoader = new GLTFLoader();
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+    gltfLoader.setDRACOLoader(dracoLoader);
 
-    // --- TORSO & AO DAI BODICE ---
-    const torso = new THREE.Group();
-    torso.position.set(0, 0.88, 0);
-    girl.add(torso);
+    // State
+    let currentRoot = null;
+    let mixer = null;
+    let currentAction = null;
+    let animations = [];
+    let isPlaying = true;
+    let modelHeight = 1.7;
+    let activeObjectUrl = null;
 
-    // Pelvis / hips
-    addMesh(torso, new THREE.CylinderGeometry(0.115, 0.165, 0.2, 24), aoMat, [0, 0.06, 0]).scale.set(1.08, 1, 0.82);
-    // Waist
-    addMesh(torso, new THREE.CylinderGeometry(0.112, 0.115, 0.16, 24), aoMat, [0, 0.22, 0]).scale.set(1.02, 1, 0.76);
-    // Chest
-    addMesh(torso, new THREE.CylinderGeometry(0.155, 0.112, 0.24, 24), aoMat, [0, 0.41, 0]).scale.set(1.05, 1, 0.82);
-    // Shoulders
-    const shoulderCap = addMesh(torso, new THREE.SphereGeometry(0.155, 24, 16), aoMat, [0, 0.5, 0]);
-    shoulderCap.scale.set(1.18, 0.58, 0.74);
-    // High Mandarin Collar (Cổ áo dài)
-    addMesh(torso, new THREE.CylinderGeometry(0.058, 0.064, 0.065, 24, 1, true), aoMat, [0, 0.585, 0]);
-    addMesh(torso, new THREE.TorusGeometry(0.058, 0.008, 10, 24), aoMat, [0, 0.616, 0], [Math.PI / 2, 0, 0]);
-
-    // Delicate lotus button pin on collar
-    const pinMat = new THREE.MeshStandardMaterial({ color: '#f5c26b', metalness: 0.65, roughness: 0.25 });
-    addMesh(torso, new THREE.SphereGeometry(0.011, 12, 12), pinMat, [0, 0.58, 0.062], [0, 0, 0], false);
-
-    // --- FLOWING AO DAI FLAPS (Tà trước & Tà sau) ---
-    function createFlap(isFront) {
-      const flapGroup = new THREE.Group();
-      flapGroup.position.set(0, 0.9, isFront ? 0.125 : -0.115);
-
-      const segW = 14, segH = 18;
-      const geo = new THREE.PlaneGeometry(0.35, 0.78, segW, segH);
-      const pos = geo.attributes.position;
-      for (let i = 0; i < pos.count; i++) {
-        const x = pos.getX(i);
-        const y = pos.getY(i); // +0.39 top, -0.39 bottom
-        const t = (0.39 - y) / 0.78; // 0 top -> 1 bottom
-        const flare = 0.72 + t * 0.55;
-        pos.setX(i, x * flare);
-        const curveZ = Math.sin(t * Math.PI * 0.65) * 0.045 + Math.cos((x / 0.2) * Math.PI * 0.5) * 0.035;
-        pos.setZ(i, isFront ? curveZ : -curveZ);
+    // Camera transition state
+    let camLerp = null;
+    function setCameraView(preset) {
+      const h = modelHeight || 1.7;
+      let targetPos, targetLook;
+      if (preset === 'face') {
+        targetLook = new THREE.Vector3(0, h * 0.88, 0);
+        targetPos = new THREE.Vector3(0, h * 0.89, h * 0.56);
+      } else if (preset === 'portrait') {
+        targetLook = new THREE.Vector3(0, h * 0.72, 0);
+        targetPos = new THREE.Vector3(0, h * 0.76, h * 1.12);
+      } else {
+        targetLook = new THREE.Vector3(0, h * 0.54, 0);
+        targetPos = new THREE.Vector3(0, h * 0.68, h * 1.95);
       }
-      geo.computeVertexNormals();
-      geo.translate(0, -0.39, 0);
-
-      const mesh = new THREE.Mesh(geo, aoMat);
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      flapGroup.add(mesh);
-      girl.add(flapGroup);
-      return flapGroup;
+      camLerp = {
+        startPos: camera.position.clone(),
+        endPos: targetPos,
+        startTarget: controls.target.clone(),
+        endTarget: targetLook,
+        t: 0
+      };
     }
 
-    const frontFlap = createFlap(true);
-    const backFlap = createFlap(false);
+    // UI helpers
+    const loadingEl = document.getElementById('loading');
+    const loadingText = document.getElementById('loading-text');
+    const modelNameEl = document.getElementById('model-name');
+    const animSelect = document.getElementById('anim-select');
+    const btnPlay = document.getElementById('btn-play');
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
 
-    // --- ARMS (Tay áo dài) ---
-    const leftArm = new THREE.Group();
-    leftArm.position.set(-0.185, 0.5, 0);
-    torso.add(leftArm);
-    addMesh(leftArm, new THREE.CylinderGeometry(0.042, 0.034, 0.42, 16), aoMat, [-0.03, -0.2, 0], [0, 0, -0.14]);
-    addMesh(leftArm, new THREE.SphereGeometry(0.032, 14, 14), skinMat, [-0.062, -0.425, 0.01]);
+    function showToast(msg, duration = 3000) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), duration);
+    }
 
-    const rightArm = new THREE.Group();
-    rightArm.position.set(0.185, 0.5, 0);
-    torso.add(rightArm);
-    addMesh(rightArm, new THREE.CylinderGeometry(0.042, 0.034, 0.42, 16), aoMat, [0.03, -0.2, 0], [0, 0, 0.14]);
-    addMesh(rightArm, new THREE.SphereGeometry(0.032, 14, 14), skinMat, [0.062, -0.425, 0.01]);
+    function setLoading(show, text = 'Đang tải mô hình 3D...') {
+      loadingText.textContent = text;
+      loadingEl.classList.toggle('hidden', !show);
+    }
 
-    // --- NECK & HEAD ---
-    const headGroup = new THREE.Group();
-    headGroup.position.set(0, 0.64, 0);
-    torso.add(headGroup);
+    function disposeCurrentModel() {
+      if (mixer) {
+        mixer.stopAllAction();
+        mixer = null;
+        currentAction = null;
+      }
+      animations = [];
+      if (currentRoot) {
+        scene.remove(currentRoot);
+        currentRoot.traverse((obj) => {
+          if (obj.isMesh) {
+            obj.geometry?.dispose();
+            const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+            mats.forEach((m) => {
+              if (!m) return;
+              for (const k of Object.keys(m)) {
+                if (m[k] && m[k].isTexture) m[k].dispose();
+              }
+              m.dispose();
+            });
+          }
+        });
+        currentRoot = null;
+      }
+    }
 
-    addMesh(headGroup, new THREE.CylinderGeometry(0.044, 0.048, 0.1, 16), skinMat, [0, -0.02, 0]);
-    const head = addMesh(headGroup, new THREE.SphereGeometry(0.145, 32, 24), skinMat, [0, 0.125, 0.01]);
-    head.scale.set(0.92, 1.04, 0.96);
+    function enhanceMaterials(root) {
+      const maxAniso = renderer.capabilities.getMaxAnisotropy();
+      root.traverse((obj) => {
+        if (!obj.isMesh) return;
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+        obj.frustumCulled = false;
 
-    // Ears
-    addMesh(headGroup, new THREE.SphereGeometry(0.026, 12, 12), skinMat, [-0.132, 0.115, 0]);
-    addMesh(headGroup, new THREE.SphereGeometry(0.026, 12, 12), skinMat, [0.132, 0.115, 0]);
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        mats.forEach((mat) => {
+          if (!mat) return;
+          ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap'].forEach((slot) => {
+            if (mat[slot]) mat[slot].anisotropy = Math.min(8, maxAniso);
+          });
+          if (mat.alphaTest > 0 || mat.transparent) {
+            mat.side = THREE.DoubleSide;
+          }
+          mat.needsUpdate = true;
+        });
+      });
+    }
 
-    // Eyes
-    const eyeMat = new THREE.MeshStandardMaterial({ color: '#1a1114', roughness: 0.15 });
-    const glintMat = new THREE.MeshBasicMaterial({ color: '#ffffff' });
-    [-0.048, 0.048].forEach((ex) => {
-      const eye = addMesh(headGroup, new THREE.SphereGeometry(0.018, 16, 14), eyeMat, [ex, 0.132, 0.132], [0, 0, 0], false);
-      eye.scale.set(1.1, 1.25, 0.55);
-      addMesh(headGroup, new THREE.SphereGeometry(0.0055, 8, 8), glintMat, [ex + 0.005, 0.139, 0.141], [0, 0, 0], false);
-      // Eyebrows
-      const brow = addMesh(headGroup, new THREE.BoxGeometry(0.044, 0.006, 0.008), hairMat, [ex, 0.165, 0.129], [0, 0, ex < 0 ? 0.08 : -0.08], false);
-      brow.rotation.y = ex < 0 ? -0.18 : 0.18;
-      // Blush
-      const blush = addMesh(headGroup, new THREE.CircleGeometry(0.026, 18), blushMat, [ex * 1.38, 0.095, 0.126], [0, ex < 0 ? -0.25 : 0.25, 0], false);
-      blush.scale.set(1.2, 0.72, 1);
+    function normalizeModel(root) {
+      const wrapper = new THREE.Group();
+      wrapper.add(root);
+      wrapper.updateMatrixWorld(true);
+
+      const box = new THREE.Box3().setFromObject(root);
+      const size = new THREE.Vector3();
+      const center = new THREE.Vector3();
+      box.getSize(size);
+      box.getCenter(center);
+
+      const maxDim = Math.max(size.x, size.y, size.z);
+      if (maxDim > 0 && Number.isFinite(maxDim)) {
+        const targetHeight = 1.72;
+        const scale = size.y > 0.001 ? targetHeight / size.y : targetHeight / maxDim;
+        root.scale.multiplyScalar(scale);
+        wrapper.updateMatrixWorld(true);
+
+        const scaledBox = new THREE.Box3().setFromObject(root);
+        const scaledCenter = new THREE.Vector3();
+        const scaledSize = new THREE.Vector3();
+        scaledBox.getCenter(scaledCenter);
+        scaledBox.getSize(scaledSize);
+
+        root.position.x -= scaledCenter.x;
+        root.position.z -= scaledCenter.z;
+        root.position.y -= scaledBox.min.y;
+        modelHeight = Math.max(1.0, Math.min(2.4, scaledSize.y || 1.72));
+      } else {
+        modelHeight = 1.72;
+      }
+      return wrapper;
+    }
+
+    function setupAnimations(root, clips) {
+      animations = clips || [];
+      animSelect.innerHTML = '';
+      if (animations.length > 0) {
+        mixer = new THREE.AnimationMixer(root);
+        animations.forEach((clip, idx) => {
+          const opt = document.createElement('option');
+          opt.value = idx;
+          opt.textContent = `🎬 ${clip.name || `Chuyển động ${idx + 1}`}`;
+          animSelect.appendChild(opt);
+        });
+        animSelect.style.display = '';
+        btnPlay.style.display = '';
+        playClip(0);
+      } else {
+        animSelect.style.display = 'none';
+        btnPlay.style.display = 'none';
+      }
+    }
+
+    function playClip(index) {
+      if (!mixer || !animations[index]) return;
+      const next = mixer.clipAction(animations[index]);
+      if (currentAction && currentAction !== next) {
+        currentAction.fadeOut(0.3);
+      }
+      next.reset().fadeIn(0.3).play();
+      currentAction = next;
+      isPlaying = true;
+      btnPlay.textContent = '⏸ Tạm dừng';
+      btnPlay.classList.add('active');
+    }
+
+    function loadGLB(url, label) {
+      setLoading(true, `Đang tải: ${label}...`);
+      return new Promise((resolve, reject) => {
+        gltfLoader.load(
+          url,
+          (gltf) => {
+            disposeCurrentModel();
+            const root = gltf.scene || gltf.scenes[0];
+            enhanceMaterials(root);
+            currentRoot = normalizeModel(root);
+            scene.add(currentRoot);
+            setupAnimations(root, gltf.animations);
+            modelNameEl.textContent = label;
+
+            document.querySelectorAll('[data-cam]').forEach((b) => b.classList.toggle('active', b.dataset.cam === 'full'));
+            setCameraView('full');
+            setLoading(false);
+            resolve(gltf);
+          },
+          (xhr) => {
+            if (xhr.total) {
+              const pct = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
+              loadingText.textContent = `Đang tải ${label} (${pct}%)...`;
+            }
+          },
+          (err) => {
+            setLoading(false);
+            reject(err);
+          }
+        );
+      });
+    }
+
+    // Event bindings
+    const fileInput = document.getElementById('file-input');
+    document.getElementById('btn-upload').addEventListener('click', () => fileInput.click());
+
+    function handleLocalFile(file) {
+      if (!file) return;
+      if (activeObjectUrl) URL.revokeObjectURL(activeObjectUrl);
+      activeObjectUrl = URL.createObjectURL(file);
+      document.querySelectorAll('#sample-row .chip').forEach((b) => b.classList.remove('active'));
+      loadGLB(activeObjectUrl, file.name)
+        .then(() => showToast(`Đã mở ${file.name}`))
+        .catch(() => showToast('Không thể đọc file này. Hãy chọn file .glb hợp lệ.'));
+    }
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files?.[0]) handleLocalFile(e.target.files[0]);
+      fileInput.value = '';
     });
 
-    // Subtle nose
-    addMesh(headGroup, new THREE.SphereGeometry(0.011, 10, 10), skinMat, [0, 0.105, 0.147], [0, 0, 0], false).scale.set(0.85, 1.1, 1.1);
+    // Drag & Drop support
+    const dropHint = document.getElementById('drop-hint');
+    window.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropHint.classList.add('show');
+    });
+    window.addEventListener('dragleave', (e) => {
+      if (e.relatedTarget === null) dropHint.classList.remove('show');
+    });
+    window.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropHint.classList.remove('show');
+      const file = e.dataTransfer?.files?.[0];
+      if (file) handleLocalFile(file);
+    });
 
-    // Gentle smile
-    const smileGeo = new THREE.TorusGeometry(0.022, 0.0045, 8, 16, Math.PI * 0.85);
-    const smile = new THREE.Mesh(smileGeo, lipMat);
-    smile.position.set(0, 0.072, 0.136);
-    smile.rotation.set(0.15, 0, Math.PI + 0.23);
-    headGroup.add(smile);
-
-    // --- HAIR (Tóc đen dài thướt tha) ---
-    const hairCap = addMesh(headGroup, new THREE.SphereGeometry(0.156, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.56), hairMat, [0, 0.132, -0.006]);
-    hairCap.scale.set(0.96, 1.06, 1.0);
-
-    // Side bangs
-    addMesh(headGroup, new THREE.SphereGeometry(0.075, 16, 14), hairMat, [-0.075, 0.21, 0.095], [0.2, 0.2, 0.4]).scale.set(1.15, 0.65, 0.6);
-    addMesh(headGroup, new THREE.SphereGeometry(0.075, 16, 14), hairMat, [0.075, 0.21, 0.095], [0.2, -0.2, -0.4]).scale.set(1.15, 0.65, 0.6);
-
-    // Hair sides framing face
-    addMesh(headGroup, new THREE.CylinderGeometry(0.042, 0.028, 0.34, 14), hairMat, [-0.118, 0.02, 0.02], [0, 0, -0.08]);
-    addMesh(headGroup, new THREE.CylinderGeometry(0.042, 0.028, 0.34, 14), hairMat, [0.118, 0.02, 0.02], [0, 0, 0.08]);
-
-    // Long flowing back hair
-    const backHair = new THREE.Group();
-    backHair.position.set(0, 0.12, -0.095);
-    headGroup.add(backHair);
-    const hairLenGeo = new THREE.CylinderGeometry(0.132, 0.175, 0.68, 22);
-    const hairLen = addMesh(backHair, hairLenGeo, hairMat, [0, -0.32, -0.03], [0.08, 0, 0]);
-    hairLen.scale.set(1.0, 1, 0.45);
-
-    // --- NON LA (Conical Vietnamese Hat) ---
-    const hatGroup = new THREE.Group();
-    hatGroup.position.set(0, 0.29, 0.01);
-    hatGroup.rotation.x = -0.14;
-    headGroup.add(hatGroup);
-
-    const coneGeo = new THREE.ConeGeometry(0.36, 0.22, 40, 1, true);
-    const cone = new THREE.Mesh(coneGeo, hatMat);
-    cone.castShadow = true;
-    cone.receiveShadow = true;
-    hatGroup.add(cone);
-
-    // Woven bamboo rings inside/outside
-    const ringHatMat = new THREE.MeshStandardMaterial({ color: '#c49f60', roughness: 0.8 });
-    for (let i = 1; i <= 4; i++) {
-      const t = i / 5;
-      const r = 0.36 * t;
-      const y = 0.11 - 0.22 * t;
-      const hRing = new THREE.Mesh(new THREE.TorusGeometry(r, 0.003, 6, 36), ringHatMat);
-      hRing.rotation.x = Math.PI / 2;
-      hRing.position.y = y;
-      hatGroup.add(hRing);
-    }
-
-    // Silk chin strap (Quai nón)
-    const strapMat = new THREE.MeshBasicMaterial({ color: '#f27c9d', side: THREE.DoubleSide });
-    const strapCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.19, -0.02, 0.02),
-      new THREE.Vector3(-0.14, -0.21, 0.09),
-      new THREE.Vector3(0, -0.28, 0.11),
-      new THREE.Vector3(0.14, -0.21, 0.09),
-      new THREE.Vector3(0.19, -0.02, 0.02)
-    ]);
-    const strapGeo = new THREE.TubeGeometry(strapCurve, 24, 0.006, 6, false);
-    hatGroup.add(new THREE.Mesh(strapGeo, strapMat));
-
-    // --- UI Interactions ---
-    let breezeEnabled = true;
-
-    document.querySelectorAll('.color-btn').forEach((btn) => {
+    // Sample buttons
+    document.querySelectorAll('#sample-row .chip').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.color-btn').forEach((b) => b.classList.remove('active'));
+        const key = btn.dataset.sample;
+        const item = SAMPLES[key];
+        if (!item) return;
+        document.querySelectorAll('#sample-row .chip').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        aoMat.color.set(btn.dataset.ao);
-        pantsMat.color.set(btn.dataset.pants);
+        loadGLB(item.url, item.name).catch(() => {
+          if (key === 'repo') {
+            showToast('Chưa có file models/girl.glb trong repo. Bấm 📁 Mở file .GLB hoặc tải lên GitHub!', 4000);
+          } else {
+            showToast('Không tải được model mẫu. Kiểm tra kết nối mạng.');
+          }
+        });
       });
     });
 
-    const btnHat = document.getElementById('btn-hat');
-    btnHat.addEventListener('click', () => {
-      hatGroup.visible = !hatGroup.visible;
-      btnHat.classList.toggle('active', hatGroup.visible);
-      btnHat.textContent = `Nón lá: ${hatGroup.visible ? 'BẬT' : 'TẮT'}`;
+    // Camera buttons
+    document.querySelectorAll('[data-cam]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-cam]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        setCameraView(btn.dataset.cam);
+      });
     });
 
-    const btnBreeze = document.getElementById('btn-breeze');
-    btnBreeze.addEventListener('click', () => {
-      breezeEnabled = !breezeEnabled;
-      btnBreeze.classList.toggle('active', breezeEnabled);
-      btnBreeze.textContent = `Gió nhẹ: ${breezeEnabled ? 'BẬT' : 'TẮT'}`;
+    // Light buttons
+    document.querySelectorAll('#light-row .chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#light-row .chip').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyLighting(btn.dataset.light);
+      });
     });
 
+    // Animation controls
+    animSelect.addEventListener('change', () => playClip(Number(animSelect.value)));
+    btnPlay.addEventListener('click', () => {
+      if (!currentAction) return;
+      isPlaying = !isPlaying;
+      currentAction.paused = !isPlaying;
+      btnPlay.textContent = isPlaying ? '⏸ Tạm dừng' : '▶ Tiếp tục';
+      btnPlay.classList.toggle('active', isPlaying);
+    });
+
+    // Auto-rotate
     const btnRotate = document.getElementById('btn-rotate');
     btnRotate.addEventListener('click', () => {
       controls.autoRotate = !controls.autoRotate;
       btnRotate.classList.toggle('active', controls.autoRotate);
-      btnRotate.textContent = `Tự xoay: ${controls.autoRotate ? 'BẬT' : 'TẮT'}`;
+      btnRotate.textContent = `🔄 Tự xoay: ${controls.autoRotate ? 'BẬT' : 'TẮT'}`;
     });
 
-    document.getElementById('btn-reset').addEventListener('click', () => {
-      camera.position.copy(defaultCamPos);
-      controls.target.set(0, 1.05, 0);
-      controls.update();
+    // Collapse dock
+    const dock = document.getElementById('dock');
+    const btnCollapse = document.getElementById('btn-collapse');
+    btnCollapse.addEventListener('click', () => {
+      const collapsed = dock.classList.toggle('collapsed');
+      btnCollapse.textContent = collapsed ? 'Mở rộng' : 'Thu gọn';
+    });
+
+    // Modal (URL + Guide)
+    const modal = document.getElementById('modal-backdrop');
+    const urlInput = document.getElementById('url-input');
+    const openModal = (focusUrl = false) => {
+      modal.classList.add('open');
+      if (focusUrl) setTimeout(() => urlInput.focus(), 80);
+    };
+    document.getElementById('btn-url').addEventListener('click', () => openModal(true));
+    document.getElementById('btn-guide').addEventListener('click', () => openModal(false));
+    document.getElementById('btn-close-modal').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    document.getElementById('btn-load-url').addEventListener('click', () => {
+      const url = urlInput.value.trim();
+      if (!url) return;
+      modal.classList.remove('open');
+      document.querySelectorAll('#sample-row .chip').forEach((b) => b.classList.remove('active'));
+      const shortName = url.split('/').pop()?.split('?')[0] || 'Model từ Link';
+      loadGLB(url, shortName)
+        .then(() => showToast(`Đã tải ${shortName}`))
+        .catch(() => showToast('Không tải được link này (lỗi mạng hoặc chặn CORS).', 3800));
     });
 
     // Resize
@@ -480,39 +909,45 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    // Animate
+    // Render loop
     const clock = new THREE.Clock();
     function animate() {
       requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
+      const dt = Math.min(clock.getDelta(), 0.05);
 
-      // Gentle breathing
-      torso.position.y = 0.88 + Math.sin(t * 2.1) * 0.006;
-      headGroup.rotation.y = Math.sin(t * 0.9) * 0.08;
-      headGroup.rotation.z = Math.sin(t * 1.3) * 0.025;
+      if (mixer) mixer.update(dt);
 
-      // Breeze sway on ao dai flaps & hair
-      if (breezeEnabled) {
-        frontFlap.rotation.x = -0.06 - Math.sin(t * 2.2) * 0.07;
-        backFlap.rotation.x = 0.08 + Math.sin(t * 2.2 + 0.6) * 0.09;
-        backHair.rotation.x = 0.05 + Math.sin(t * 2.0 + 0.3) * 0.06;
-        leftArm.rotation.z = -0.04 + Math.sin(t * 1.7) * 0.02;
-        rightArm.rotation.z = 0.04 - Math.sin(t * 1.7) * 0.02;
-      } else {
-        frontFlap.rotation.x = THREE.MathUtils.lerp(frontFlap.rotation.x, 0, 0.08);
-        backFlap.rotation.x = THREE.MathUtils.lerp(backFlap.rotation.x, 0, 0.08);
-        backHair.rotation.x = THREE.MathUtils.lerp(backHair.rotation.x, 0, 0.08);
+      if (camLerp) {
+        camLerp.t = Math.min(1, camLerp.t + dt * 3.2);
+        const ease = 1 - Math.pow(1 - camLerp.t, 3);
+        camera.position.lerpVectors(camLerp.startPos, camLerp.endPos, ease);
+        controls.target.lerpVectors(camLerp.startTarget, camLerp.endTarget, ease);
+        if (camLerp.t >= 1) camLerp = null;
       }
 
       controls.update();
       renderer.render(scene, camera);
     }
-
-    const loadingEl = document.getElementById('loading');
-    loadingEl.style.opacity = '0';
-    setTimeout(() => loadingEl.remove(), 320);
-
     animate();
+
+    // Auto-start: try repo's ./models/girl.glb first, otherwise load realistic Michelle.glb
+    async function init() {
+      try {
+        const res = await fetch(SAMPLES.repo.url, { method: 'HEAD' });
+        if (res.ok) {
+          document.querySelectorAll('#sample-row .chip').forEach((b) => b.classList.toggle('active', b.dataset.sample === 'repo'));
+          await loadGLB(SAMPLES.repo.url, SAMPLES.repo.name);
+          return;
+        }
+      } catch (_) {}
+
+      try {
+        await loadGLB(SAMPLES.michelle.url, SAMPLES.michelle.name);
+      } catch (_) {
+        showToast('Không tải được model mẫu online. Hãy bấm 📁 Mở file .GLB!', 4500);
+      }
+    }
+    init();
   </script>
 </body>
 </html>
