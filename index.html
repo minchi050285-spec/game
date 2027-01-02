@@ -392,46 +392,46 @@
         petalOpacity: 0.42
       },
       sunset: {
-        bgTop: '#2c1e26',
-        bgMid: '#5a3642',
-        bgBottom: '#935b59',
-        fog: '#4d2d39',
-        pedTop: '#4c353d',
-        pedSide: '#6c4d57',
-        envInt: 0.58,
-        exposure: 1.06,
-        hemiSky: '#ffdbc4',
-        hemiGnd: '#3f2630',
-        hemiInt: 0.62,
-        keyColor: '#ffc086',
-        keyInt: 2.35,
-        fillColor: '#8ba2f2',
-        fillInt: 0.58,
-        rimColor: '#ff96b2',
-        rimInt: 1.75,
-        petalColor: '#ffd9ad',
-        petalOpacity: 0.65
+        bgTop: '#7a5465',
+        bgMid: '#c48066',
+        bgBottom: '#f2c496',
+        fog: '#cfa082',
+        pedTop: '#f3e5d7',
+        pedSide: '#dfc9b4',
+        envInt: 0.68,
+        exposure: 1.02,
+        hemiSky: '#ffe8d2',
+        hemiGnd: '#b8947d',
+        hemiInt: 0.80,
+        keyColor: '#ffd1a3',
+        keyInt: 1.85,
+        fillColor: '#dfe6ff',
+        fillInt: 0.62,
+        rimColor: '#ffe0a8',
+        rimInt: 1.35,
+        petalColor: '#ffe2ba',
+        petalOpacity: 0.60
       },
       editorial: {
-        bgTop: '#141215',
-        bgMid: '#232026',
-        bgBottom: '#353038',
-        fog: '#1e1b21',
-        pedTop: '#2a262c',
-        pedSide: '#403a43',
-        envInt: 0.48,
-        exposure: 1.08,
-        hemiSky: '#e8ecff',
-        hemiGnd: '#1b181d',
-        hemiInt: 0.52,
-        keyColor: '#fff4ea',
-        keyInt: 2.15,
-        fillColor: '#8496c4',
-        fillInt: 0.52,
-        rimColor: '#ffdfea',
-        rimInt: 1.95,
-        petalColor: '#ffe4ef',
-        petalOpacity: 0.45
+        bgTop: '#1a1d26',
+        bgMid: '#282c3a',
+        bgBottom: '#3c4154',
+        fog: '#232734',
+        pedTop: '#323642',
+        pedSide: '#4a5061',
+        envInt: 0.56,
+        exposure: 1.05,
+        hemiSky: '#edf1ff',
+        hemiGnd: '#2b2f3d',
+        hemiInt: 0.65,
+        keyColor: '#fff7f0',
+        keyInt: 1.95,
+        fillColor: '#a8b8e0',
+        fillInt: 0.72,
+        rimColor: '#f4f7ff',
+        rimInt: 1.45,
+        petalColor: '#e8eefc',
+        petalOpacity: 0.42
       },
       lotus: {
         bgTop: '#dec4cf',
@@ -494,8 +494,8 @@
       addSoftbox(4.0, 4.0, '#fffaf2', 1.6, [0, 5.2, 0.8], [0, 1.0, 0]);
       // Hair & silk rim reflector (back)
       addSoftbox(5.5, 4.2, '#fff8f0', 2.1, [-0.6, 2.6, -4.8], [0, 1.1, 0]);
-      // Soft creamy floor bounce
-      addSoftbox(9.0, 9.0, '#d6c6b3', 0.85, [0, -2.5, 0], [0, 1.0, 0]);
+      // Soft creamy floor beauty reflector bounce (keeps under-chin & nose luminous in close-up)
+      addSoftbox(9.0, 9.0, '#ebdfd0', 1.30, [0, -2.5, 0.8], [0, 1.0, 0]);
 
       const pmrem = new THREE.PMREMGenerator(renderer);
       pmrem.compileEquirectangularShader();
@@ -549,7 +549,7 @@
     controls.rotateSpeed = 0.85;
     controls.zoomSpeed = 0.9;
     controls.minDistance = 0.48;
-    controls.maxDistance = 5.4;
+    controls.maxDistance = 6.4;
     controls.minPolarAngle = 0.30;
     controls.maxPolarAngle = 1.68;
     controls.enablePan = false;
@@ -700,7 +700,7 @@
     gltfLoader.setDRACOLoader(dracoLoader);
 
     const texLoader = new THREE.TextureLoader();
-    const aoDaiMaskTex = texLoader.load('./assets/aodai_mask.png?v=5');
+    const aoDaiMaskTex = texLoader.load('./assets/aodai_mask.png?v=9');
     aoDaiMaskTex.flipY = false;
     aoDaiMaskTex.colorSpace = THREE.NoColorSpace;
 
@@ -715,8 +715,10 @@
     let hatObject = null;
     let modelHeight = 1.70;
     let customGlbRoot = null;
+    let customGlbUrl = null;
     let customMixer = null;
     let mode = 'aodai';
+    let currentCamPreset = 'full';
 
     function attachSilkShader(mat) {
       mat.onBeforeCompile = (shader) => {
@@ -735,11 +737,11 @@
             #ifdef USE_MAP
               float aoMask = texture2D(uAoDaiMask, vMapUv).r;
               vec3 tintedSilk = diffuseColor.rgb * uAoDaiTint;
-              diffuseColor.rgb = mix(diffuseColor.rgb, tintedSilk, aoMask * 0.92);
+              diffuseColor.rgb = mix(diffuseColor.rgb, tintedSilk, aoMask * 0.94);
             #endif`
           );
       };
-      mat.customProgramCacheKey = () => 'vietnamese-silk-aodai-v5';
+      mat.customProgramCacheKey = () => 'vietnamese-silk-aodai-v8';
     }
 
     function isHatNode(obj) {
@@ -754,7 +756,7 @@
     function loadVietnameseGirl() {
       const maxAniso = renderer.capabilities.getMaxAnisotropy();
       gltfLoader.load(
-        './assets/vietnamese_girl.glb?v=6',
+        './assets/vietnamese_girl.glb?v=9',
         (gltf) => {
           const root = gltf.scene;
           girlGroup.add(root);
@@ -766,7 +768,7 @@
             }
             if (obj.isMesh) {
               obj.castShadow = true;
-              obj.receiveShadow = true;
+              obj.receiveShadow = false;
               obj.frustumCulled = false;
 
               const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
@@ -779,6 +781,8 @@
                 if (!isHat) {
                   mat.envMapIntensity = 0.85;
                   attachSilkShader(mat);
+                } else {
+                  mat.side = THREE.DoubleSide;
                 }
                 mat.needsUpdate = true;
               });
@@ -798,7 +802,7 @@
             modelHeight = Math.max(1.55, Math.min(1.80, box.max.y - box.min.y));
           }
 
-          setCameraPreset('full', true);
+          setCameraPreset('full', true, true);
           loadingEl.classList.add('hidden');
         },
         (xhr) => {
@@ -827,11 +831,12 @@
     }
 
     function openLocalGlb(file) {
-      const url = URL.createObjectURL(file);
+      if (customGlbUrl) URL.revokeObjectURL(customGlbUrl);
+      customGlbUrl = URL.createObjectURL(file);
       loadingEl.classList.remove('hidden');
       loadingText.textContent = `Đang mở ${file.name}...`;
       gltfLoader.load(
-        url,
+        customGlbUrl,
         (gltf) => {
           if (customGlbRoot) scene.remove(customGlbRoot);
           if (customMixer) customMixer.stopAllAction();
@@ -898,47 +903,67 @@
     applyLighting('studio');
 
     let camLerp = null;
-    function setCameraPreset(preset, instant = false) {
-      const isNarrow = window.innerWidth < 640;
-      const curAz = instant
-        ? 0
-        : Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z);
+    function setCameraPreset(preset, instant = false, forceFront = false) {
+      currentCamPreset = preset;
+      const aspect = window.innerWidth / Math.max(window.innerHeight, 1);
+      const vFovRad = (camera.fov * Math.PI) / 180;
+      const tanHalfV = Math.tan(vFovRad / 2);
+      const tanHalfH = tanHalfV * aspect;
+
+      const curDx = camera.position.x - controls.target.x;
+      const curDz = camera.position.z - controls.target.z;
+      const curRad = Math.hypot(curDx, curDz);
+      const startAz = (forceFront || curRad < 1e-4) ? 0 : Math.atan2(curDx, curDz);
+      let endAz = startAz;
+
+      // When user clicks "Cận mặt" from behind (>70°), smoothly orbit around to front so they see her face!
+      if (preset === 'face' && Math.abs(endAz) > 1.22) {
+        endAz = 0;
+      }
 
       const h = modelHeight;
       let dist, camY, targetY;
       if (preset === 'face') {
-        dist = isNarrow ? 0.98 : 0.86;
-        camY = h * 0.895;
-        targetY = h * 0.875;
+        dist = Math.max(0.88, 0.155 / tanHalfH);
+        camY = h * 0.90;
+        targetY = h * 0.88;
       } else if (preset === 'portrait') {
-        dist = isNarrow ? 2.15 : 1.90;
-        camY = h * 0.74;
-        targetY = h * 0.71;
+        // Generous headroom for Non La tip + clean clearance above bottom bar on desktop & mobile!
+        dist = Math.max(2.68, 0.44 / tanHalfH);
+        camY = h * 0.76;
+        targetY = h * 0.73;
       } else {
-        // Full body + circular studio pedestal with generous headroom & zero dock overlap!
-        dist = isNarrow ? 4.35 : 3.95;
+        // Fit entire 1.24m circular pedestal cleanly on narrow mobile portrait screens (360-430px)!
+        dist = Math.max(3.98, 0.74 / tanHalfH);
         camY = h * 0.56;
-        targetY = h * 0.45;
+        targetY = h * 0.46;
       }
+      dist = Math.min(dist, controls.maxDistance - 0.1);
 
-      const endPos = new THREE.Vector3(Math.sin(curAz) * dist, camY, Math.cos(curAz) * dist);
-      const endTarget = new THREE.Vector3(0, targetY, 0);
       if (instant) {
-        camera.position.copy(endPos);
-        controls.target.copy(endTarget);
+        camera.position.set(Math.sin(endAz) * dist, camY, Math.cos(endAz) * dist);
+        controls.target.set(0, targetY, 0);
         controls.update();
         camLerp = null;
       } else {
+        // Shortest-arc azimuth delta so rotating 180° -> 0° orbits smoothly AROUND her instead of through her head
+        let dAz = endAz - startAz;
+        while (dAz > Math.PI) dAz -= Math.PI * 2;
+        while (dAz < -Math.PI) dAz += Math.PI * 2;
         camLerp = {
-          startPos: camera.position.clone(),
-          endPos,
-          startTarget: controls.target.clone(),
-          endTarget,
+          startAz,
+          dAz,
+          startRad: curRad,
+          endRad: dist,
+          startY: camera.position.y,
+          endY: camY,
+          startTargetY: controls.target.y,
+          endTargetY: targetY,
           t: 0
         };
       }
     }
-    setCameraPreset('full', true);
+    setCameraPreset('full', true, true);
 
     // UI Interactions
     document.querySelectorAll('.swatch').forEach((btn) => {
@@ -1002,15 +1027,41 @@
     });
     document.getElementById('btn-back-girl').addEventListener('click', switchToAoDai);
 
-    // Double-tap / double-click canvas to reset smoothly to front full view
-    let lastTap = 0;
-    renderer.domElement.addEventListener('pointerup', () => {
-      const now = performance.now();
-      if (now - lastTap < 280) {
-        document.querySelectorAll('[data-cam]').forEach((b) => b.classList.toggle('active', b.dataset.cam === 'full'));
-        setCameraPreset('full');
+    // Multi-touch & drag safe stationary double-tap reset (NEVER fires on pinch-zoom or spinning!)
+    const activePointers = new Set();
+    let downX = 0, downY = 0, pointerMoved = false, gestureWasMulti = false, lastStationaryTap = 0;
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      activePointers.add(e.pointerId);
+      if (activePointers.size > 1) {
+        gestureWasMulti = true;
+      } else {
+        downX = e.clientX;
+        downY = e.clientY;
+        pointerMoved = false;
+        gestureWasMulti = false;
       }
-      lastTap = now;
+    });
+    renderer.domElement.addEventListener('pointermove', (e) => {
+      if (activePointers.size === 1 && Math.hypot(e.clientX - downX, e.clientY - downY) > 7) {
+        pointerMoved = true;
+      }
+    });
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size === 0 && !gestureWasMulti && !pointerMoved) {
+        const now = performance.now();
+        if (now - lastStationaryTap < 280) {
+          document.querySelectorAll('[data-cam]').forEach((b) => b.classList.toggle('active', b.dataset.cam === 'full'));
+          setCameraPreset('full', false, true);
+          lastStationaryTap = 0;
+        } else {
+          lastStationaryTap = now;
+        }
+      }
+    });
+    renderer.domElement.addEventListener('pointercancel', (e) => {
+      activePointers.delete(e.pointerId);
+      gestureWasMulti = true;
     });
 
     controls.addEventListener('start', () => { camLerp = null; });
@@ -1019,6 +1070,7 @@
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      if (currentCamPreset === 'full') setCameraPreset('full', true, false);
     });
 
     const angleTag = document.getElementById('angle-tag');
@@ -1030,10 +1082,14 @@
       const elapsed = clock.elapsedTime;
 
       if (camLerp) {
-        camLerp.t = Math.min(1, camLerp.t + dt * 3.2);
+        camLerp.t = Math.min(1, camLerp.t + dt * 4.2);
         const e = 1 - Math.pow(1 - camLerp.t, 3);
-        camera.position.lerpVectors(camLerp.startPos, camLerp.endPos, e);
-        controls.target.lerpVectors(camLerp.startTarget, camLerp.endTarget, e);
+        const az = camLerp.startAz + camLerp.dAz * e;
+        const rad = THREE.MathUtils.lerp(camLerp.startRad, camLerp.endRad, e);
+        const cy = THREE.MathUtils.lerp(camLerp.startY, camLerp.endY, e);
+        const ty = THREE.MathUtils.lerp(camLerp.startTargetY, camLerp.endTargetY, e);
+        camera.position.set(Math.sin(az) * rad, cy, Math.cos(az) * rad);
+        controls.target.set(0, ty, 0);
         if (camLerp.t >= 1) camLerp = null;
       }
 
